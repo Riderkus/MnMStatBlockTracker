@@ -12,7 +12,7 @@ dependencies. Runs in any browser and installs to a phone's home screen.
 | `style.css` | All styling. Colours live in CSS variables at the top. Mobile-first with a two-column layout from 820px. |
 | `app.js` | All behaviour: data model, saving to localStorage, drawing the list and form, export/import of `.json`, the rules popup. |
 | `reference.js` | Data only: the rules sections of the Reference popup. Edit rules text here. (The Advantages, Powers and Complications tabs come from `samples.js`.) |
-| `samples.js` | Data only: the skills, advantages, powers and complications offered by the "+ From the book" buttons. |
+| `samples.js` | Data only: the skills, advantages, powers and complications offered by the "+ From the book" buttons, each power effect's extras and flaws, and the general modifiers (the Modifiers tab of the Reference). |
 | `sw.js` | Service worker. Caches the files so the app opens offline. |
 | `manifest.json` | Tells the OS how to install the app (name, icons, colours). See below. |
 | `icon.svg` | The app icon as vector art. |
@@ -62,6 +62,7 @@ Each block looks like this:
   "abilities": { "STR": 8, "STA": 0, "AGL": 0, "DEX": 0, "FGT": 0, "INT": 0, "AWE": 0, "PRE": 0 },
   "defenses": { "Dodge": 0, "Parry": 0, "Fortitude": 0, "Toughness": 12, "Will": 0 },
   "initiative": 0,
+  "toughnessOther": 0,
   "conditions": ["Dazed", "Unaware"],
   "conditionDetails": { "Unaware": "Visual, Tactile" },
   "bruises": 2,
@@ -202,6 +203,15 @@ in this folder tells Live Server to ignore `.json` files for that reason.
   skills (1 per 2 ranks), advantages (1 per rank) and powers (each power's
   `cost`) from their lists. Old lump sums under `pp.powers`, `pp.skills` or
   `pp.advantages` are moved into `other` on load when the list gives nothing.
+- **Toughness:** never typed. The box is Stamina plus Protection (a power
+  whose name starts with "Protection", by its rank, or the number in its
+  name), plus Defensive Roll (the advantage, likewise), plus the
+  "Toughness, other" field for armour and anything else; the line under each
+  defense box shows the split, and the other four defenses show their base
+  ability and the ranks bought on top. Power points charge for those four
+  only. A save from before this kept its typed Toughness: the part beyond
+  Stamina, Protection and Defensive Roll went into `toughnessOther`. In the
+  play view Defensive Roll is dropped while Vulnerable or Defenseless.
 - **Equipment:** the Equipment section is shown only while an advantage whose
   name starts with "Equipment" is in the list; its points are that
   advantage's rank x 5 (see `computeEP` in `app.js`).

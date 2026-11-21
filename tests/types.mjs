@@ -32,7 +32,7 @@ log('cancel closes, no block made:', (await p.evaluate(() => !document.getElemen
 await p.click('#btn-new'); await p.click('#type-dialog [data-type="minion"]');
 await p.fill('#f-name', 'Thug');
 await p.fill('#f-pl', '3');
-await p.fill('[data-key="STR"]', '2'); await p.fill('[data-key="Toughness"]', '3');
+await p.fill('[data-key="STR"]', '2'); await p.fill('[data-key="Will"]', '3');
 await p.click('[data-add="offense"]'); await p.fill('#offense .list-row input[type="text"]', 'Club'); await p.fill('#offense .list-row input[type="number"]', '4'); await p.fill('#offense .list-row .note', 'Damage 3');
 await p.fill('textarea[name="notes"]', 'Skills: Intimidation 4. Advantages: Teamwork.');
 log('minion sections:', JSON.stringify(await visible()));

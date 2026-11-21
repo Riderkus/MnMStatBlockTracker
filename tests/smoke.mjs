@@ -36,7 +36,7 @@ await page.click('#btn-new'); await page.click('#type-dialog [data-type="block"]
 await page.fill('#f-name', 'Doc Nova');
 await page.fill('#f-pl', '12');
 await page.fill('[data-group="abilities"][data-key="STR"]', '8');
-await page.fill('[data-group="defenses"][data-key="Toughness"]', '12');
+await page.fill('[data-group="defenses"][data-key="Will"]', '12');
 await page.click('label.chip:has-text("Dazed")');
 await page.fill('#f-bruises', '2');
 await page.click('#btn-add-power');
@@ -59,7 +59,7 @@ const got = await page.evaluate(() => ({
     name: document.querySelector('#f-name').value,
     pl: document.querySelector('#f-pl').value,
     str: document.querySelector('[data-group="abilities"][data-key="STR"]').value,
-    tough: document.querySelector('[data-group="defenses"][data-key="Toughness"]').value,
+    tough: document.querySelector('[data-group="defenses"][data-key="Will"]').value,
     dazed: document.querySelector('[data-condition="Dazed"]').checked,
     bruises: document.querySelector('#f-bruises').value,
     power: document.querySelector('#powers .power-name').value,

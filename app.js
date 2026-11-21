@@ -59,6 +59,7 @@
         pp: { min: 0, max: 9999 },   // power point fields
         heroPoints: { min: 0, max: 999 },
         minions: { min: 1, max: 999 },   // how many minions one block stands for
+        toughnessOther: { min: -999, max: 999 },
     };
 
     // The three kinds of block. The key is what is saved in block.type; the
@@ -90,6 +91,24 @@
     const PP_PER_PL = 15;                       // starting points = power level x 15
     const PP_ABILITY_COST = 2;                  // per ability rank (a rank below 0 gives points back)
     const DEFENSE_BASE = { Dodge: 'AGL', Parry: 'FGT', Fortitude: 'STA', Toughness: 'STA', Will: 'AWE' };
+    // Toughness cannot be bought with power points (p. 110): it is Stamina plus
+    // whatever adds to it. The app reads Protection from the Powers list and
+    // Defensive Roll from the Advantages list (by name; a rank typed into the
+    // name, "Protection 5", counts when the Rank field is empty) and keeps a
+    // typed "other" figure for armour and anything it cannot see. The four
+    // other defenses start at their ability and cost 1 point per rank above it.
+    const BOUGHT_DEFENSES = DEFENSES.filter((d) => d !== 'Toughness');
+    const rankOf = (entry) => entry.rank || Number((/\b(\d+)\b/.exec(entry.name || '') || [])[1] || 0);
+    const sumRanks = (list, re) => list.filter((e) => re.test((e.name || '').trim())).reduce((n, e) => n + rankOf(e), 0);
+    const toughnessParts = (block) => {
+        const sta = block.abilities.STA || 0;
+        const protection = sumRanks(block.powers, /^protection\b/i);
+        const roll = sumRanks(block.advantages, /^defensive roll\b/i);
+        const other = block.toughnessOther || 0;
+        return { sta, protection, roll, other, total: sta + protection + roll + other };
+    };
+    /** Writes the worked-out Toughness into the block, where everything else reads it. */
+    const syncToughness = (block) => { block.defenses.Toughness = clampTo(RANGES.defenses, toughnessParts(block).total); };
     const PP_MANUAL = ['other'];   // the one category the user types in
     // (abilities and defenses come from the stat boxes; skills, advantages
     //  and powers are summed from their lists)
@@ -455,6 +474,7 @@
         // { Dodge: 0, Parry: 0, ... } built from the DEFENSES array
         defenses: Object.fromEntries(DEFENSES.map((d) => [d, 0])),
         initiative: 0,
+        toughnessOther: 0,         // Toughness beyond Stamina, Protection and Defensive Roll (armour and the like)
         conditions: [],            // e.g. ['Dazed', 'Prone'] — only names that are ON
         conditionDetails: {},      // e.g. { Unaware: 'Visual, Tactile', Impaired: 'Strength' }
         bruises: 0,                // how many Bruised results the character has taken
@@ -568,6 +588,9 @@
                 ...blankBlock(),
                 ...b,
                 id: b.id || uid(),
+                // Kept null (not the blank's 0) when the save predates the field,
+                // so the typed Toughness can be turned into it further down.
+                toughnessOther: b.toughnessOther ?? null,
                 // Older saves or hand-edited files might list a condition
                 // together with one that supersedes it; tidy that up.
                 conditions: Array.isArray(b.conditions) ? b.conditions : [],
@@ -588,6 +611,10 @@
                 for (const k of DEFENSES) b.defenses[k] = clampTo(RANGES.defenses, b.defenses[k]);
                 b.bruises = clampTo(RANGES.bruises, b.bruises);
                 b.initiative = clampTo(RANGES.initiative, b.initiative);
+                // Toughness used to be typed. A save from then keeps its number: whatever
+                // it had beyond Stamina, Protection and Defensive Roll becomes "other".
+                // (The lists are tidied below, so this waits until the end of the map.)
+                const typedToughness = b.toughnessOther == null ? b.defenses.Toughness : null;
                 b.pl = clampTo(RANGES.pl, b.pl);
                 // Powers carry only a name and a description (an older save may
                 // have stored a box height; it is dropped).
@@ -639,6 +666,13 @@
                 if (pp.powers > 0 && !b.powers.some((p) => p.cost > 0)) b.pp.other = clampTo(RANGES.pp, b.pp.other + Number(pp.powers));
                 if (pp.skills > 0 && !b.skills.some((s) => s.ranks > 0)) b.pp.other = clampTo(RANGES.pp, b.pp.other + Number(pp.skills));
                 if (pp.advantages > 0 && !b.advantages.length) b.pp.other = clampTo(RANGES.pp, b.pp.other + Number(pp.advantages));
+                if (typedToughness != null) {
+                    const parts = { ...b, toughnessOther: 0 };
+                    b.toughnessOther = clampTo(RANGES.toughnessOther, typedToughness - toughnessParts(parts).total);
+                } else {
+                    b.toughnessOther = clampTo(RANGES.toughnessOther, b.toughnessOther);
+                }
+                syncToughness(b);
                 return b;
             }),
         };
@@ -712,10 +746,15 @@
             // inputmode="numeric" asks phones for a plain digit keypad, which is
             // fine for fields that never go negative.
             if (min >= 0) input.setAttribute('inputmode', 'numeric');
-            return el('label', { class: 'stat' },
+            // Toughness is worked out, not typed (see toughnessParts).
+            const computed = prefix === 'defenses' && k === 'Toughness';
+            if (computed) { input.readOnly = true; input.tabIndex = -1; }
+            return el('label', { class: 'stat' + (computed ? ' computed' : '') },
                 el('span', { text: k }),
                 input,
-                ...(min < 0 ? [signButton(input)] : []),   // only fields that can go negative
+                ...(min < 0 && !computed ? [signButton(input)] : []),   // only fields that can go negative
+                // Defenses show what they are made of ("AGL 5 + 4"); filled by renderDefenseSplits.
+                ...(prefix === 'defenses' ? [el('small', { class: 'split', 'data-split': k })] : []),
             );
         }));
     };
@@ -867,7 +906,7 @@
      */
     const computePP = (block) => {
         const abilities = ABILITIES.reduce((n, k) => n + (block.abilities[k] || 0), 0) * PP_ABILITY_COST;
-        const defenses = DEFENSES.reduce((n, d) => n + Math.max(0, (block.defenses[d] || 0) - (block.abilities[DEFENSE_BASE[d]] || 0)), 0);
+        const defenses = BOUGHT_DEFENSES.reduce((n, d) => n + Math.max(0, (block.defenses[d] || 0) - (block.abilities[DEFENSE_BASE[d]] || 0)), 0);
         const powers = block.powers.reduce((n, p) => n + (p.cost || 0), 0);   // sum of the per-power cost fields
         const skills = Math.ceil(block.skills.reduce((n, s) => n + (s.ranks || 0), 0) / 2);   // 1 point per 2 ranks, over all skills
         const advantages = block.advantages.reduce((n, a) => n + (a.rank || 0), 0);           // 1 point per rank
@@ -1049,12 +1088,12 @@
         const rank = numberField(RANGES.pp, p.rank, (v) => {
             p.rank = v;
             if (p.perRank != null) { p.cost = clampTo(RANGES.pp, v * p.perRank); cost.value = p.cost; }
-            touch(block); renderPP(block); renderList(); renderEquipment(block);
+            touch(block); renderPP(block); renderList(); renderEquipment(block); renderDefenseSplits(block);
         });
         const row = el('div', { class: 'power-row' },
             el('input', {
                 class: 'power-name fit', type: 'text', placeholder: 'Power name (e.g. Flight)', value: p.name,
-                oninput: (e) => { p.name = e.target.value; touch(block); },
+                oninput: (e) => { p.name = e.target.value; touch(block); renderDefenseSplits(block); },   // "Protection" feeds Toughness
             }),
             el('label', { class: 'power-rank' }, document.createTextNode('Rank'), rank),
             el('label', { class: 'power-cost' }, document.createTextNode('PP'), cost),
@@ -1073,6 +1112,7 @@
                     row.remove();
                     renderPP(block);   // its cost no longer counts
                     renderList();
+                    renderDefenseSplits(block);   // nor its Protection, if it had any
                 },
             }),
         ));
@@ -1110,6 +1150,8 @@
         form.elements.initiative.value = withPlus(block.initiative);
         form.elements.bruises.value = block.bruises;
         form.elements.heroPoints.value = block.heroPoints;
+        form.elements.toughnessOther.value = withPlus(block.toughnessOther);
+        renderDefenseSplits(block);
         renderPortrait(block);
         $('#f-minions').value = block.minions.count;
 
@@ -1155,6 +1197,29 @@
         form.elements.notes.placeholder = minion ? 'Skills, advantages, powers and gear, in a line or two\u2026' : 'Anything else\u2026';
         renderEquipment(block);
         fitAllTextareas();   // boxes that were hidden had no height to measure
+    };
+
+    /**
+     * The small line under each defense box: the base ability and the ranks
+     * bought on top ("AGL 5 + 4", "FGT 8 − 1"), or for Toughness its parts
+     * ("STA 3 + Prot 5 + Roll 2 + 1"). Also rewrites the Toughness box.
+     */
+    const signed = (n) => (n < 0 ? ` \u2212 ${-n}` : ` + ${n}`);
+    const renderDefenseSplits = (block) => {
+        syncToughness(block);
+        const tb = form.querySelector('[data-group="defenses"][data-key="Toughness"]');
+        if (tb) tb.value = withPlus(block.defenses.Toughness);
+        for (const small of form.querySelectorAll('[data-split]')) {
+            const d = small.dataset.split;
+            if (d === 'Toughness') {
+                const t = toughnessParts(block);
+                small.textContent = `STA ${t.sta}` + (t.protection ? ` + Prot ${t.protection}` : '') + (t.roll ? ` + Roll ${t.roll}` : '') + (t.other ? signed(t.other) : '');
+            } else {
+                const base = block.abilities[DEFENSE_BASE[d]] || 0;
+                const bought = (block.defenses[d] || 0) - base;
+                small.textContent = `${DEFENSE_BASE[d]} ${base}` + (bought ? signed(bought) : '');
+            }
+        }
     };
 
     /** Redraw everything. */
@@ -1335,6 +1400,7 @@
         }
 
         touch(block);
+        if (t.dataset.group || t.name === 'toughnessOther') renderDefenseSplits(block);   // Toughness and the split lines follow
         renderPP(block);             // abilities, defenses and PL all feed the power point totals
         if (t.dataset.group === 'abilities') refreshSkillTotals(block);   // skill totals include the ability rank
         renderList();                // keep the name / PL / badges in the sidebar current
@@ -1358,6 +1424,7 @@
     // Initiative is the one loose field that can go negative (the stat boxes
     // build their own buttons).
     form.elements.initiative.insertAdjacentElement('afterend', signButton(form.elements.initiative));
+    form.elements.toughnessOther.insertAdjacentElement('afterend', signButton(form.elements.toughnessOther));
 
     $('#btn-add-power').addEventListener('click', () => {
         const block = selected();
@@ -1749,8 +1816,26 @@
                         ['Effect', p.effect], ['Type', p.type], ['Action', p.action], ['Range', p.range],
                         ['Duration', p.duration], ['Resisted by', p.resist], ['Cost', p.cost],
                     ].filter(([, v]) => v),
+                    // The effect's own extras and flaws, as tables like the skill tables.
+                    tables: [
+                        // The variations an effect comes in (Movement's kinds, the Senses...).
+                        p.options?.length ? { title: 'Options', mods: true, head: ['Option', 'Ranks', 'What it does'], rows: p.options.map((o) => [o.name, o.rank || '\u2014', o.text]) } : null,
+                        p.extras?.length ? { title: 'Extras', mods: true, head: ['Extra', 'Cost', 'What it does'], rows: p.extras.map((m) => [m.name, m.cost || '\u2014', m.text]) } : null,
+                        p.flaws?.length ? { title: 'Flaws', mods: true, head: ['Flaw', 'Cost', 'What it does'], rows: p.flaws.map((m) => [m.name, m.cost || '\u2014', m.text]) } : null,
+                    ].filter(Boolean),
                 })),
             },
+            // The general modifiers: extras and flaws any effect can take.
+            ...(S.modifiers ? [{
+                title: 'Modifiers',
+                entries: [
+                    { name: 'How modifiers work', text: S.modifiers.intro },
+                    { name: 'Extras', text: 'Extras make an effect better and raise its cost. Those below can be applied to any effect they make sense for; the ones particular to one effect are listed with that effect in the Powers tab.',
+                      table: { mods: true, head: ['Extra', 'Cost', 'What it does'], rows: S.modifiers.extras.map((m) => [m.name, m.cost || '\u2014', m.text]) } },
+                    { name: 'Flaws', text: 'Flaws limit an effect and lower its cost. Those below can be applied to any effect they make sense for; the ones particular to one effect are listed with that effect in the Powers tab.',
+                      table: { mods: true, head: ['Flaw', 'Cost', 'What it does'], rows: S.modifiers.flaws.map((m) => [m.name, m.cost || '\u2014', m.text]) } },
+                ],
+            }] : []),
             {
                 title: 'Complications',
                 entries: (S.complications || []).map((c) => ({ name: c.name, text: c.text })),
@@ -1768,7 +1853,7 @@
             // Filter entries by the search box (matches name, text and table cells).
             const entries = sec.entries.filter((e) => {
                 if (!q) return true;
-                const hay = [e.name, ...[].concat(e.text || []), ...(e.rows || []).flat(), ...(e.table ? [...e.table.head, ...e.table.rows.flat()] : [])].join(' ').toLowerCase();
+                const hay = [e.name, ...[].concat(e.text || []), ...(e.rows || []).flat(), ...(e.table ? [...e.table.head, ...e.table.rows.flat()] : []), ...(e.tables || []).flatMap((t) => [t.title, ...t.head, ...t.rows.flat()])].join(' ').toLowerCase();
                 return hay.includes(q);
             });
             if (!entries.length) return null;
@@ -1788,13 +1873,15 @@
                     const table = e.rows
                         ? el('table', {}, ...e.rows.map(([a, b]) => el('tr', {}, el('td', { text: a }), el('td', { text: b }))))
                         : null;
-                    const wide = e.table
-                        ? el('div', { class: 'table-wrap' }, el('table', { class: 'wide' },
-                            el('thead', {}, el('tr', {}, ...e.table.head.map((h) => el('th', { text: h })))),
-                            el('tbody', {}, ...e.table.rows.map((r) => el('tr', {}, ...r.map((c) => el('td', { text: c }))))),
-                        ))
-                        : null;
-                    return el('article', { class: 'ref-entry' + (isActive ? ' active' : ''), id: `ref-entry-${slug(e.name)}` }, head, ...body, ...(table ? [table] : []), ...(wide ? [wide] : []));
+                    // "mods" tables (name, cost, text) stack into cards on a phone (style.css).
+                    const wideTable = (t) => el('div', { class: 'table-wrap' }, el('table', { class: 'wide' + (t.mods ? ' mods' : '') },
+                        el('thead', {}, el('tr', {}, ...t.head.map((h) => el('th', { text: h })))),
+                        el('tbody', {}, ...t.rows.map((r) => el('tr', {}, ...r.map((c) => el('td', { text: c }))))),
+                    ));
+                    const wide = e.table ? wideTable(e.table) : null;
+                    // "tables": several wide tables, each with a small title (an effect's Extras and Flaws).
+                    const more = (e.tables || []).flatMap((t) => [el('h5', { text: t.title }), wideTable(t)]);
+                    return el('article', { class: 'ref-entry' + (isActive ? ' active' : ''), id: `ref-entry-${slug(e.name)}` }, head, ...body, ...(table ? [table] : []), ...(wide ? [wide] : []), ...more);
                 }),
             );
         }).filter(Boolean);
@@ -2006,7 +2093,11 @@
             ),
             el('p', { text }),
             // Debilitated etc. have a small table worth showing in full.
-            ...(entry.rows && !found.text ? [el('table', {}, ...entry.rows.map(([a, b]) => el('tr', {}, el('td', { text: a }), el('td', { text: b }))))] : []),
+            // A short table (Debilitated's abilities, the damage results) is
+            // worth showing in full; a long one (the hero point uses) would make
+            // the card taller than the screen, so "More" is the way to it.
+            ...(entry.rows && !found.text && entry.rows.length <= 8 && entry.rows.reduce((n, [a, b]) => n + a.length + b.length, 0) <= 450
+                ? [el('table', {}, ...entry.rows.map(([a, b]) => el('tr', {}, el('td', { text: a }), el('td', { text: b }))))] : []),
         );
         // A modal <dialog> sits in the browser's "top layer", above everything
         // else on the page, so a card for something inside one (the specifier
@@ -2025,11 +2116,20 @@
         const gap = 0;   // the title row touches the element: no dead strip to cross
         const r = target.getBoundingClientRect();
         const w = infoPop.offsetWidth;
-        const h = infoPop.offsetHeight;
         const left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
-        let top = r.bottom + gap;
-        const above = top + h > window.innerHeight - 8;
-        if (above) top = Math.max(8, r.top - h - gap);
+        // The card goes on whichever side of the element has room, below by
+        // preference, and is never allowed to be taller than that room: a card
+        // that does not fit is clipped (overflow: hidden) rather than laid
+        // over the element it describes.
+        const spaceBelow = window.innerHeight - 8 - r.bottom;
+        const spaceAbove = r.top - 8;
+        infoPop.style.maxHeight = '';
+        const wanted = infoPop.offsetHeight;
+        const above = wanted > spaceBelow && spaceAbove > spaceBelow;
+        const room = above ? spaceAbove : spaceBelow;
+        if (wanted > room) infoPop.style.maxHeight = `${Math.max(60, Math.floor(room))}px`;
+        const h = infoPop.offsetHeight;
+        const top = above ? r.top - h - gap : r.bottom + gap;
         infoPop.classList.toggle('above', above);
         infoPop.style.left = `${left}px`;
         infoPop.style.top = `${top}px`;
@@ -2192,8 +2292,13 @@
         if (d === 'Dodge' || d === 'Parry') {
             if (block.conditions.includes('Defenseless')) { v = 0; note = 'defenseless'; }
             else if (block.conditions.includes('Vulnerable')) { v = Math.ceil(v / 2); note = 'vulnerable, halved'; }
-        } else if (d === 'Toughness' && block.bruises > 0 && tracksBruises(block)) {
-            v -= block.bruises; note = `-${block.bruises} bruised`;
+        } else if (d === 'Toughness') {
+            const notes = [];
+            // Defensive Roll's bonus is lost while Vulnerable or Defenseless (p. 134).
+            const roll = toughnessParts(block).roll;
+            if (roll && (block.conditions.includes('Vulnerable') || block.conditions.includes('Defenseless'))) { v -= roll; notes.push(`no Defensive Roll (-${roll})`); }
+            if (block.bruises > 0 && tracksBruises(block)) { v -= block.bruises; notes.push(`-${block.bruises} bruised`); }
+            note = notes.join(', ');
         }
         return { v, note };
     };
@@ -2577,7 +2682,7 @@
             const i = list.indexOf(entry);
             if (i >= 0) list.splice(i, 1);
             row.remove();
-            touch(block); renderPP(block); renderList(); renderEquipment(block);
+            touch(block); renderPP(block); renderList(); renderEquipment(block); renderDefenseSplits(block);
         },
     });
 
@@ -2613,8 +2718,8 @@
 
     const advantageRow = (block, a) => {
         const row = el('div', { class: 'list-row advantage-row' },
-            el('input', { class: 'fit', type: 'text', placeholder: 'Advantage', value: a.name, oninput: (e) => { a.name = e.target.value; touch(block); renderEquipment(block); } }),
-            numberField(RANGES.pp, a.rank, (v) => { a.rank = v; touch(block); renderPP(block); renderList(); renderEquipment(block); }),
+            el('input', { class: 'fit', type: 'text', placeholder: 'Advantage', value: a.name, oninput: (e) => { a.name = e.target.value; touch(block); renderEquipment(block); renderDefenseSplits(block); } }),   // "Defensive Roll" feeds Toughness
+            numberField(RANGES.pp, a.rank, (v) => { a.rank = v; touch(block); renderPP(block); renderList(); renderEquipment(block); renderDefenseSplits(block); }),
             el('textarea', { class: 'note', rows: '1', placeholder: 'Note (what it does, which skill or attack\u2026)', oninput: (e) => { a.note = e.target.value; touch(block); } }, a.note || ''),
         );
         row.append(rowTools(block, block.advantages, a, row));
@@ -2752,7 +2857,7 @@
         $(sec.container).append(row);
         for (const ta of row.querySelectorAll('textarea')) fitTextarea(ta);
         for (const input of row.querySelectorAll('input.fit')) fitName(input);
-        touch(block); renderPP(block); renderList(); renderEquipment(block);
+        touch(block); renderPP(block); renderList(); renderEquipment(block); renderDefenseSplits(block);
         row.querySelector('input[type="text"]')?.focus();
     };
 

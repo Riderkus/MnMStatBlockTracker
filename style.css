@@ -476,6 +476,11 @@ legend { font-size: 1.25rem; font-weight: 700; padding: 0 6px; color: var(--mute
     border: 2px solid var(--border);
     border-radius: 8px;
 }
+/* Toughness is worked out, not typed: a filled box with no caret. */
+.stat.computed input { background: var(--surface-2); border-color: var(--border-soft); cursor: default; }
+/* What a defense is made of, under its box: "AGL 5 + 4", "STA 3 + Prot 5". */
+.stat .split { font-family: var(--font-body); font-size: 0.72rem; line-height: 1.2; color: var(--muted); text-align: center; text-transform: none; letter-spacing: 0; min-height: 1.2em; }
+.stat .split:empty { display: none; }
 
 /* Bruises counter on the left, "Clear conditions" pushed to the right. */
 .conditions-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -950,7 +955,22 @@ dialog.ref::backdrop { background: rgba(8, 20, 48, 0.65); }
 .ref-entry table.wide td { padding: 4px 8px 4px 0; border-bottom: 1px solid var(--border-soft); }
 .ref-entry table.wide tr:last-child td { border-bottom: 0; }
 .ref-entry table.wide td:first-child { white-space: normal; min-width: 90px; }   /* use names may wrap */
-.ref-entry table.wide td:nth-child(2) { color: var(--value); font-weight: 600; }   /* the DC / opposed-by column in sheet blue */
+.ref-entry table.wide td:nth-child(2) { color: var(--value); font-weight: 600; }   /* the DC / opposed-by (or cost) column in sheet blue */
+/* An effect's Extras / Flaws tables: a small title over each. */
+.ref-entry h5 { margin: 10px 0 2px; font-family: var(--font-display); text-transform: uppercase; font-size: 0.95rem; letter-spacing: 0.04em; color: var(--muted); }
+.ref-entry table.wide td:nth-child(2) { white-space: nowrap; }
+/* Phones: a modifier table (name, cost, text) stacks each row into a small
+ * card, name and cost on one line and the text under them, instead of a
+ * three-column table that leaves the text a few words wide. */
+@media (max-width: 600px) {
+    .ref-entry table.mods, .ref-entry table.mods tbody, .ref-entry table.mods tr { display: block; min-width: 0; }
+    .ref-entry table.mods thead { display: none; }
+    .ref-entry table.mods tr { padding: 6px 0; border-bottom: 1px solid var(--border-soft); }
+    .ref-entry table.mods tr:last-child { border-bottom: 0; }
+    .ref-entry table.mods td { display: inline; border: 0; padding: 0; width: auto; min-width: 0; white-space: normal; }
+    .ref-entry table.mods td:nth-child(2) { margin-left: 8px; }
+    .ref-entry table.mods td:nth-child(3) { display: block; margin-top: 2px; font-family: var(--font-body); font-weight: 400; color: var(--text); }
+}
 .ref-empty { color: var(--muted); padding: 16px 0; }
 
 /* The "From the book" picker: one button per sample. */
@@ -988,7 +1008,7 @@ dialog.ref::backdrop { background: rgba(8, 20, 48, 0.65); }
  * blocks hovering a neighbouring chip or box. Only its link catches clicks. */
 .info-pop { pointer-events: none; }
 .info-pop .info-more { pointer-events: auto; }
-.info-pop { display: flex; flex-direction: column; }
+.info-pop { display: flex; flex-direction: column; overflow: hidden; }   /* capped to the room beside its element (app.js) */
 .info-pop.above { flex-direction: column-reverse; padding: 10px 12px 0; }   /* flipped above the element: title row at the bottom */
 /* The title row is the one part of the card that is solid to the mouse. It
  * owns the card's edge padding, so from the chip's edge to the "More" link

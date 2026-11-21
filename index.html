@@ -199,6 +199,10 @@
                          inputmode asks phones for a digit keypad; pattern limits typing
                          to digits and a sign. -->
                     <label class="inline-field">Initiative <input id="f-initiative" name="initiative" type="text" inputmode="numeric" pattern="[+\-]?[0-9]*" data-plus="1" value="+0"></label>
+                    <!-- Toughness is never bought: it is Stamina plus Protection (from the
+                         Powers list), Defensive Roll (from Advantages) and this field for
+                         anything else, such as armour. app.js works the box out. -->
+                    <label class="inline-field toughness-other">Toughness, other <input id="f-toughness-other" name="toughnessOther" type="text" inputmode="numeric" pattern="[+\-]?[0-9]*" data-plus="1" value="+0"></label>
                 </fieldset>
 
                 <fieldset data-types="sheet block">
@@ -220,7 +224,7 @@
                          skills and advantages from their lists below. -->
                     <div class="pp-grid">
                         <div class="pp-row"><span>Abilities <small>2 per rank</small></span><output id="pp-abilities">0</output></div>
-                        <div class="pp-row"><span>Defenses <small>1 per rank over the base ability</small></span><output id="pp-defenses">0</output></div>
+                        <div class="pp-row"><span>Defenses <small>1 per rank over the base ability; Toughness is not bought</small></span><output id="pp-defenses">0</output></div>
                         <!-- The small line is filled by app.js with the total ranks
                              ("38 ranks, 1 point per 2") and, when that total is odd,
                              a note that the half point rounds up. -->
