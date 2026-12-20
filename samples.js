@@ -717,8 +717,8 @@ window.SAMPLES = {
       "action": "Standard",
       "range": "Close",
       "duration": "Instant",
-      "resist": "Fort.",
-      "cost": "or Will 1 per rank",
+      "resist": "Fortitude or Will",
+      "cost": "1 per rank",
       "text": "You can impose some debilitating condition or conditions on a target by making a close attack. You set the conditions your Affliction causes at each degree when you acquire it and they may not be changed.",
       "perRank": 1,
       "flat": null,
@@ -726,7 +726,7 @@ window.SAMPLES = {
         {
           "name": "Alternate Resistance",
           "cost": "+0 cost per rank",
-          "text": "Some Afflictions may be initially resisted by Dodge, representing the need for quick reaction time or reflexes to avoid the effect. In this case, the later resistance checks to remove the Affliction's conditions are typically still based on Fortitude orWill."
+          "text": "Some Afflictions may be initially resisted by Dodge, representing the need for quick reaction time or reflexes to avoid the effect. In this case, the later resistance checks to remove the Affliction's conditions are typically still based on Fortitude or Will. For example, a target might make a Dodge check to avoid a blinding light or spray of liquid, but a Fortitude check to eliminate the effect if the initial Dodge fails."
         },
         {
           "name": "Concentration",
@@ -735,19 +735,29 @@ window.SAMPLES = {
         },
         {
           "name": "Cumulative",
-          "cost": "",
-          "text": "Normally, an Affliction does not have a cumulative effect on the same target, so getting two results of one degree, one after the other, has no more or less effect than a single one degree result; you have to get a higher degree with a later attack, which replaces the initial result."
+          "cost": "+1 cost per rank",
+          "text": "Normally, an Affliction does not have a cumulative effect on the same target, so getting two results of one degree, one after the other, has no more or less effect than a single one degree result; you have to get a higher degree with a later attack, which replaces the initial result. A Cumulative Affliction adds any further degrees to the existing degrees on the target. For example, if you hit a target and impose a vulnerable condition (one degree), then attack again and get one degree on the effect, you impose the Affliction's second degree condition."
+        },
+        {
+          "name": "Extra Condition",
+          "cost": "+1 cost per rank",
+          "text": "Your Affliction imposes an additional condition per degree of success. So with one application of this extra, your Affliction imposes two conditions–such as dazed and hindered, or impaired and vulnerable–rather than just one. With two applications, it imposes three conditions, and so forth. Since mutually incompatible conditions are largely wasted, Afflictions with this extra often have the Limited Degree flaw as well."
+        },
+        {
+          "name": "Progressive",
+          "cost": "+2 cost per rank",
+          "text": "This modifier causes an Affliction to increase incrementally without any effort from you. If the target fails a resistance check to end the Affliction, it not only persists, but increases in effect by one degree! So a target affected by the first degree of a Progressive Affliction who fails to resist progresses to the second degree of the effect at the start of his next round. A successful resistance check still ends the Affliction, as usual."
         }
       ],
       "flaws": [
         {
           "name": "Instant Recovery",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Similar to the Reversible extra (see p. 196), the target of an Affliction effect with this modifier recovers automatically, no check required, at the end of the round in which the duration ends. So, for example, an instant duration Affliction only lasts one round, while a sustained duration Affliction lasts until no longer sustained."
         },
         {
           "name": "Limited Degree",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Your Affliction is limited to no more than two degrees of effect. With two applications of this modifier, it is limited to no more than one degree of effect."
         }
       ]
@@ -756,7 +766,7 @@ window.SAMPLES = {
       "name": "Alternate Form",
       "kind": "sample",
       "effect": "Varies, Activation",
-      "cost": "effects total ­1 or 2 points",
+      "cost": "Total of its effects, −1 or −2 points (Activation)",
       "text": "You can transform into something other than mere flesh and blood, from a body of organic steel to a cloud of gas, a mass of liquid, a swarm of tiny insect-sized robots, or anything else you want to develop. Choose a set of effects that reflect the capabilities of your Alternate Form, based on the examples following.",
       "perRank": null,
       "flat": null
@@ -790,19 +800,19 @@ window.SAMPLES = {
       "extras": [
         {
           "name": "Penetrating",
-          "cost": "",
-          "text": "Normally, the hardness of the ground affects only the speed at which you burrow. At the GM's discretion, some super-hard materials may be considered Impervious to Burrowing, in which case this extra allows you to dig through them. 1 point per rank."
+          "cost": "Flat +1 point per rank",
+          "text": "Normally, the hardness of the ground affects only the speed at which you burrow. At the GM's discretion, some super-hard materials may be considered Impervious to Burrowing, in which case this extra allows you to dig through them."
         },
         {
           "name": "Ranged",
-          "cost": "+1 or 2 cost per rank",
+          "cost": "+1 or +2 cost per rank",
           "text": "This extra either allows you to create tunnels at a greater distance (without having to be at the end-point of the tunnel as it forms) or, in conjunction with Affects Others, allows you to grant the Burrowing effect to someone else at a distance. Doing both requires two applications of the extra."
         }
       ],
       "flaws": [
         {
           "name": "Limited",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Burrowing may be limited to certain circumstances or materials, such as only loose sand and soil (leaving the character unable to burrow through dense clay or solid rock), or only snow and ice (being unable to burrow through earth and soil at all)."
         }
       ]
@@ -823,7 +833,7 @@ window.SAMPLES = {
         {
           "name": "Area",
           "cost": "+1 cost per rank",
-          "text": "You can broadcast omni-directionally to every receiver within your maximum Communication range at once."
+          "text": "You can broadcast omni-directionally to every receiver within your maximum Communication range at once. Note this extra is only strictly necessary to communicate with everyone over a wide area all at once; since using and maintaining Communication are free actions, the GM may allow a communicator to establish and maintain contact with multiple discrete receivers–such as the members of the same team–all in the same round."
         },
         {
           "name": "Dimensional",
@@ -842,20 +852,20 @@ window.SAMPLES = {
         },
         {
           "name": "Subtle",
-          "cost": "Flat +1 or 2 points",
+          "cost": "Flat +1 or +2 points",
           "text": "Your Communication cannot be \"overheard\" (it is encrypted, scrambled, or otherwise protected). With 2 ranks, your Communication cannot even be detected (that is, no one can even tell you are transmitting, much less what you're saying)."
         }
       ],
       "flaws": [
         {
           "name": "Limited",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Communication may be limited to only members of a particular group, such as a species, family, members of an organization, and so forth. This is in addition to limitations imposed by medium (that is, requiring subjects to have a means of picking up on the Communication)."
         },
         {
           "name": "Sense-Dependent",
-          "cost": "-1 cost per rank",
-          "text": "Communication itself is already sense-dependent (in that the subject(s) must be able to sense your communication medium to pick up your transmissions) and so cannot have this flaw. However, other perception range effects can be CommunicationDependent, meaning you must be in communication with your subject for them to work (using your Communication medium as a \"carrier\" for the other effect)."
+          "cost": "−1 cost per rank",
+          "text": "Communication itself is already sense-dependent (in that the subject(s) must be able to sense your communication medium to pick up your transmissions) and so cannot have this flaw. However, other perception range effects can be Communication-Dependent, meaning you must be in communication with your subject for them to work (using your Communication medium as a \"carrier\" for the other effect). If your Communication is blocked in any way, the other effect doesn't work."
         }
       ]
     },
@@ -875,22 +885,22 @@ window.SAMPLES = {
         {
           "name": "Animals",
           "rank": "1-2",
-          "text": "You can either speak to or comprehend animals. You can ask questions and receive answers, although animals are not any more friendly or cooperative than normal. Furthermore, wary and cunning animals are likely to be terse and evasive, while especially stupid ones make inane comments."
+          "text": "You can either speak to or comprehend animals. You can ask questions and receive answers, although animals are not any more friendly or cooperative than normal. Furthermore, wary and cunning animals are likely to be terse and evasive, while especially stupid ones make inane comments. If an animal is friendly toward you, it may do some favor or service for you. For 2 ranks you can both speak to and understand the \"speech\" of animals."
         },
         {
           "name": "Languages",
           "rank": "1-3",
-          "text": "You can either speak or understand the language of any intelligent creature. You can speak only one language at a time, although you can comprehend multiple languages at once. This effect does not enable you to speak with creatures that don't possess a language."
+          "text": "You can either speak or understand the language of any intelligent creature. You can speak only one language at a time, although you can comprehend multiple languages at once. This effect does not enable you to speak with creatures that don't possess a language. For 2 ranks you can both speak and understand all languages. For 3 ranks anyone able to hear you can understand what you're saying, regardless of language. Being able to also read any language you comprehend requires 1 additional rank."
         },
         {
           "name": "Machines",
           "rank": "1",
-          "text": "You can communicate with electronic devices, making inquiries and understanding their replies. This requires two Comprehend ranks."
+          "text": "You can communicate with electronic devices, making inquiries and understanding their replies. This requires two Comprehend ranks. Most are limited by their programming and peripherals in terms of what they \"know,\" and may not be able to answer some inquiries with anything other than an \"unknown\" or \"not found.\" At the GM's discretion, you can use the Technology skill as an interaction skill when communicating with machines."
         },
         {
           "name": "Objects",
           "rank": "1",
-          "text": "You can communicate with inanimate objects, granting them the ability to speak to you or simply \"reading\" impressions from them. This requires two Comprehend ranks. Objects only \"know\" about events directly affecting them or occurring in their immediate area."
+          "text": "You can communicate with inanimate objects, granting them the ability to speak to you or simply \"reading\" impressions from them. This requires two Comprehend ranks. Objects only \"know\" about events directly affecting them or occurring in their immediate area. Gamemasters can apply the guidelines for Postcognition (see page 178) to this effect."
         },
         {
           "name": "Plants",
@@ -900,7 +910,7 @@ window.SAMPLES = {
         {
           "name": "Spirits",
           "rank": "1",
-          "text": "You can communicate with incorporeal and normally invisible and inaudible spirit beings, such as ghosts or certain extradimensional entities, depending on the context of the setting. Rank 1 essentially allows you to function as a \"medium\" of sorts, able to perceive spirits and relay what you see and hear."
+          "text": "You can communicate with incorporeal and normally invisible and inaudible spirit beings, such as ghosts or certain extradimensional entities, depending on the context of the setting. Rank 1 essentially allows you to function as a \"medium\" of sorts, able to perceive spirits and relay what you see and hear. Rank 2 allows you to be clearly understood by denizens of the spirit world, as well. At the GM's discretion, this effect may extend to undead creatures, demons, or other supernatural entities, depending on the setting."
         }
       ]
     },
@@ -930,38 +940,38 @@ window.SAMPLES = {
         {
           "name": "Attack",
           "cost": "+0 cost per rank",
-          "text": "Use this extra for a Concealment effect you can impose on others (whether they want to be concealed or not). An invisibility ray, for example, is a Visual Concealment Attack, while a field of darkness is a Burst AreaVisual Concealment Attack."
+          "text": "Use this extra for a Concealment effect you can impose on others (whether they want to be concealed or not). An invisibility ray, for example, is a Visual Concealment Attack, while a field of darkness is a Burst Area Visual Concealment Attack."
         },
         {
           "name": "Precise",
           "cost": "Flat +1 point",
-          "text": "You can vary your Concealment at will as a free action: going from total to partial to no concealment, concealing some parts and not others, or anywhere inbetween. If your Concealment affects multiple senses, you can also choose to affect some of those senses and not others. Concealment is normally all-or-nothing: either you are concealed to the full amount of your effect, or you're not."
+          "text": "You can vary your Concealment at will as a free action: going from total to partial to no concealment, concealing some parts and not others, or anywhere in between. If your Concealment affects multiple senses, you can also choose to affect some of those senses and not others. Concealment is normally all-or-nothing: either you are concealed to the full amount of your effect, or you're not."
         }
       ],
       "flaws": [
         {
           "name": "Blending",
-          "cost": "-1 cost per rank",
-          "text": "You \"blend\" into the background. Your Concealment only functions as long as you move no faster than your (ground speed rank -1), since your blending can't adapt faster than that."
+          "cost": "−1 cost per rank",
+          "text": "You \"blend\" into the background. Your Concealment only functions as long as you move no faster than your (ground speed rank −1), since your blending can't adapt faster than that."
         },
         {
           "name": "Limited",
-          "cost": "",
-          "text": "Your Concealment only works under certain conditions, such as in fog, shadows, or in urban locales. One example is Limited to Machines, where your Concealment only fools senses with a technological descriptor. -1costperrank."
+          "cost": "−1 cost per rank",
+          "text": "Your Concealment only works under certain conditions, such as in fog, shadows, or in urban locales. One example is Limited to Machines, where your Concealment only fools senses with a technological descriptor."
         },
         {
           "name": "Partial",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Your effect provides partial rather than total concealment (see Concealment, page 244, for details)."
         },
         {
           "name": "Passive",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Your Concealment only lasts until you do something requiring an attack or effect check on your part, at which point it stops working until you reactivate it, which you may do on the following round."
         },
         {
           "name": "Resistible",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Your Concealment offers a resistance check (chose a defense when the flaw is applied) for anyone aware of your presence and actively looking for you. Concealment Resistible by Will may represent some sort of mental illusion effect."
         }
       ]
@@ -1007,7 +1017,7 @@ window.SAMPLES = {
         {
           "name": "Selective",
           "cost": "+1 cost per rank",
-          "text": "You can make your created objects selectively \"transparent\" to attacks, blocking some while allowing others (yours and your allies', for example) to pass through them. You can also selectively make your objects solid to some creatures and incorporeal to others, such as allowing one person to walk through a created wall, while blocking another."
+          "text": "You can make your created objects selectively \"transparent\" to attacks, blocking some while allowing others (yours and your allies', for example) to pass through them. You can also selectively make your objects solid to some creatures and incorporeal to others, such as allowing one person to walk through a created wall, while blocking another. It takes a free action to change the selective nature of an object; permanent created objects cannot have their selectivity changed once they are created."
         },
         {
           "name": "Stationary",
@@ -1016,19 +1026,19 @@ window.SAMPLES = {
         },
         {
           "name": "Subtle",
-          "cost": "Flat +1 or 2 points",
+          "cost": "Flat +1 or +2 points",
           "text": "This modifier either makes created objects not noticeable as constructs for 1 rank (they look just like real objects) or not noticeable at all for 2 ranks (such as objects composed of invisible force)."
         },
         {
           "name": "Tether",
-          "cost": "",
-          "text": "You have a connection to your created objects, allowing you to exert your own Strength to move them (provided you are strong enough to do so). Flat 1 point."
+          "cost": "Flat +1 point",
+          "text": "You have a connection to your created objects, allowing you to exert your own Strength to move them (provided you are strong enough to do so)."
         }
       ],
       "flaws": [
         {
           "name": "Feedback",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "You may suffer damage when your created objects are damaged (see the Feedback flaw description for details)."
         },
         {
@@ -1038,8 +1048,8 @@ window.SAMPLES = {
         },
         {
           "name": "Proportional",
-          "cost": "-1 cost per rank",
-          "text": "Your created objects have a total volume rank plusToughness rank equal to your Create rank, rather than both volume and Toughness up to your rank. So you can create an object with volume rank 0 and Toughness equal to your Create rank, vice versa, or anywhere in between, so long as the sum of the two ranks does not exceed your Create rank."
+          "cost": "−1 cost per rank",
+          "text": "Your created objects have a total volume rank plus Toughness rank equal to your Create rank, rather than both volume and Toughness up to your rank. So you can create an object with volume rank 0 and Toughness equal to your Create rank, vice versa, or anywhere in between, so long as the sum of the two ranks does not exceed your Create rank."
         }
       ]
     },
@@ -1063,8 +1073,8 @@ window.SAMPLES = {
       "action": "Standard",
       "range": "Ranged",
       "duration": "Instant",
-      "resist": "Fort.",
-      "cost": "or Will 2 per rank",
+      "resist": "Fortitude or Will",
+      "cost": "2 per rank",
       "text": "You can overwhelm one of the target's senses, chosen when you take this effect. The target makes a Fortitude or Will resistance check against your effect DC (choose one when you acquire the effect).",
       "effect": "Ranged, Cumulative Affliction, Limited to One Sense",
       "perRank": 2,
@@ -1093,8 +1103,7 @@ window.SAMPLES = {
           "cost": "+1 cost per rank",
           "text": "You can redirect attacks you successfully deflect at any target within the attack's normal range, as Reflect, above. You must have the Reflect extra to take this one."
         }
-      ],
-      "flaws": []
+      ]
     },
     {
       "name": "Duplication",
@@ -1184,8 +1193,7 @@ window.SAMPLES = {
           "cost": "+1 cost per rank",
           "text": "With this extra you can vary the environment within your affected area, affecting some while not affecting others, or even mixing and matching different environments (making part of the area cold and another hot, for example)."
         }
-      ],
-      "flaws": []
+      ]
     },
     {
       "name": "Enhanced Trait",
@@ -1199,12 +1207,11 @@ window.SAMPLES = {
       "text": "You can temporarily improve one of your existing traits, chosen when you take this effect. While this effect is active, you increase the affected trait by its rank.",
       "perRank": null,
       "flat": null,
-      "extras": [],
       "flaws": [
         {
           "name": "Limited",
-          "cost": "",
-          "text": "Enhanced Traits are often Limited in some fashion, such as Nighttime (or Daytime) Only, While Angry (or in another emotional state), Underwater (or in some other environment), and so forth. A limit that rarely comes into play–like losing your Enhanced Trait during a new moon–can be handled as a power loss complication. See Complications in The Basics chapter for details. -1costper rank."
+          "cost": "−1 cost per rank",
+          "text": "Enhanced Traits are often Limited in some fashion, such as Nighttime (or Daytime) Only, While Angry (or in another emotional state), Underwater (or in some other environment), and so forth. A limit that rarely comes into play–like losing your Enhanced Trait during a new moon–can be handled as a power loss complication. See Complications in The Basics chapter for details."
         },
         {
           "name": "Permanent",
@@ -1213,8 +1220,8 @@ window.SAMPLES = {
         },
         {
           "name": "Reduced Trait",
-          "cost": "",
-          "text": "One or more of your traits is lowered while others are enhanced. This flaw is worth as many points as the reduction in the affected trait(s). So, for example, if you lose Intellect while you gain in Strength, treat the value of the lost Intellect ranks as the value of the flaw. As with all flaws, the effect must still cost at least 1 power point. Flat -points equal to the lowered trait."
+          "cost": "Flat −(points equal to the lowered trait)",
+          "text": "One or more of your traits is lowered while others are enhanced. This flaw is worth as many points as the reduction in the affected trait(s). So, for example, if you lose Intellect while you gain in Strength, treat the value of the lost Intellect ranks as the value of the flaw. As with all flaws, the effect must still cost at least 1 power point."
         }
       ]
     },
@@ -1233,20 +1240,21 @@ window.SAMPLES = {
       "options": [
         {
           "name": "Cold",
-          "rank": "",
+          "rank": "1 or 2 per rank",
           "text": "You can lower the temperature in the area. For 1 point per rank, you create intense cold; for 2 points per rank, you create extreme cold."
         },
         {
           "name": "Heat",
-          "rank": "",
+          "rank": "1 or 2 per rank",
           "text": "You can raise the temperature in the area. For 1 point per rank, you create intense heat, for 2 points per rank; you create extreme heat."
         },
         {
           "name": "Impede Movement",
           "rank": "1",
-          "text": "You can impede movement through the area with high winds, icy or wet surfaces, or similar effects. For 1 point per rank, you reduce movement speed through the area by 1 rank; for 2 points per rank, you reduce it by 2 ranks."
+          "text": "You can impede movement through the area with high winds, icy or wet surfaces, or similar effects. For 1 point per rank, you reduce movement speed through the area by 1 rank; for 2 points per rank, you reduce it by 2 ranks. Depending on your descriptors, you may also apply circumstance modifiers to Acrobatics and Athletics checks for surface conditions."
         }
-      ]
+      ],
+      "optionsHead": "Cost"
     },
     {
       "name": "Extra Limbs",
@@ -1269,7 +1277,7 @@ window.SAMPLES = {
         {
           "name": "Projection",
           "cost": "+1 cost per rank",
-          "text": "Your Extra Limbs are merely a projection of your power rather than an extension of your body. Therefore, any harm directed specifically against your Extra Limb(s) has no effect. So, for example, one of your additional limbs could reach into a container of acid or a blast furnace to pull out an object without any harm to you."
+          "text": "Your Extra Limbs are merely a projection of your power rather than an extension of your body. Therefore, any harm directed specifically against your Extra Limb(s) has no effect. So, for example, one of your additional limbs could reach into a container of acid or a blast furnace to pull out an object without any harm to you. The GM may require Extra Limbs with this extra to modify their duration to continuous or sustained, but this is not essential. It's likely Extra Limbs with this extra are not eligible for the Innate modifier."
         },
         {
           "name": "Sustained",
@@ -1280,7 +1288,7 @@ window.SAMPLES = {
       "flaws": [
         {
           "name": "Distracting",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Coordinating the actions of your multiple limbs is difficult, so you are vulnerable while applying any extra limbs to an action. This flaw should generally not apply to any creature with Innate Extra Limbs, especially if they are part of its natural physiology."
         }
       ]
@@ -1296,7 +1304,44 @@ window.SAMPLES = {
       "cost": "1 per rank",
       "text": "You have one or more minor features, effects granting you an occasionally useful ability, one per rank. This effect is essentially a version of the Benefit advantage (see page 134) but a power rather than a virtue of skill, talent, or social background.",
       "perRank": 1,
-      "flat": null
+      "flat": null,
+      "options": [
+        {
+          "name": "Insulating Fur",
+          "rank": "1",
+          "text": "You have a layer of fur that protects you from intense heat and cold, giving you immunity to those environments."
+        },
+        {
+          "name": "Internal Compartment",
+          "rank": "1",
+          "text": "You can carry a portion of your carrying capacity inside your body! You have a pouch or compartment of some sort, able to hold objects with a size rank no greater than 3 less than your own (size -5 for a normal size rank -2 human)."
+        },
+        {
+          "name": "Iron Stomach",
+          "rank": "1",
+          "text": "You can eat anything that's not toxic without ill effects, no matter how unpleasant it may be: spoiled or particularly gross or spicy food, for example."
+        },
+        {
+          "name": "Mimicry",
+          "rank": "1",
+          "text": "You can imitate almost any sound you've heard, giving you a +10 bonus to Deception checks to convince others your mimicked sounds are real."
+        },
+        {
+          "name": "Quick Change",
+          "rank": "1-2",
+          "text": "You can change clothes–such as into or out of your costume–as a free action. With 2 ranks, you can change into any outfit at will."
+        },
+        {
+          "name": "Special Effect",
+          "rank": "1",
+          "text": "You have some special effect, like a gust of wind at the right dramatic moment, or ideal spotlighting, or personal theme music. The GM may give you a +2 bonus for favorable circumstances when your special effect is likely to impress people or otherwise aid you."
+        },
+        {
+          "name": "Temporal Inertia",
+          "rank": "1",
+          "text": "You are somehow uniquely \"anchored\" in the space-time continuum, making you immune to changes in history. You recall the \"true\" version of historical events, even if no one else does."
+        }
+      ]
     },
     {
       "name": "Flight",
@@ -1323,25 +1368,40 @@ window.SAMPLES = {
         },
         {
           "name": "Subtle",
-          "cost": "Flat +1 or 2 points",
+          "cost": "Flat +1 or +2 points",
           "text": "The default Flight effect is noticeable, whether from the rush of air, the roar of jets, or a glowing contrail or aurora, for example. This modifier reduces, and then eliminates, these traces. If your Flight is completely Subtle, you do not need to make Stealth checks to move silently while flying (you do so automatically), although you may still need to do so to avoid being seen or otherwise detected."
         }
       ],
       "flaws": [
         {
           "name": "Concentration",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Flight requiring concentration means you can fly, but can't do much else at the same time."
         },
         {
           "name": "Distracting",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "You are not very maneuverable and therefore vulnerable while flying (see the Vulnerable condition in The Basics chapter)."
         },
         {
           "name": "Gliding",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "You fly by gliding on wind currents. Your maximum gliding distance is limited to the vertical distance rank of your starting height, plus your flight speed rank. You may be able to gain altitude occasionally by catching thermal updrafts and winds at the GM's discretion. Otherwise you must land at the end of your maximum distance."
+        },
+        {
+          "name": "Levitation",
+          "cost": "−1 cost per rank",
+          "text": "You can only move vertically, straight up and down, and not side to side, although you can allow yourself to be carried along in the direction of the wind horizontally."
+        },
+        {
+          "name": "Platform",
+          "cost": "−1 cost per rank",
+          "text": "Your Flight is reliant on some sort of platform on which you stand or sit. If you fail a resistance check while flying, or you are grabbed by someone standing on the ground, you're knocked or pulled off your platform and cannot fly. You can regain the use of your flying platform by reactivating your Flight effect on your next turn."
+        },
+        {
+          "name": "Wings",
+          "cost": "−1 cost per rank",
+          "text": "You have wings that allow you to fly, but they run the risk of being fouled or restrained, which prevents you from flying. If you are immobilized, restrained, or bound, you cannot fly. You can regain the use of your wings by reactivating your Flight effect once you are no longer affected by the aforementioned conditions."
         }
       ]
     },
@@ -1377,8 +1437,7 @@ window.SAMPLES = {
           "cost": "+0 cost per rank",
           "text": "Permanent Growth, typically with Innate, suits giant-sized characters and creatures that are a fixed larger size."
         }
-      ],
-      "flaws": []
+      ]
     },
     {
       "name": "Healing",
@@ -1406,7 +1465,7 @@ window.SAMPLES = {
         {
           "name": "Energizing",
           "cost": "+1 cost per rank",
-          "text": "You can heal the fatigued and exhausted conditions as well as damage conditions: DC 10, one degree of success for fatigued, two degrees of success for exhausted. However, you take on the removed conditions and cannot use Healing to eliminate your own fatigue (although you can still use hero points to recover from them)."
+          "text": "You can heal the fatigued and exhausted conditions as well as damage conditions: DC 10, one degree of success for fatigued, two degrees of success for exhausted. However, you take on the removed conditions and cannot use Healing to eliminate your own fatigue (although you can still use hero points to recover from them). If the Healing check fails, you must wait the normal recovery time or use extra effort to try again."
         },
         {
           "name": "Perception",
@@ -1447,17 +1506,17 @@ window.SAMPLES = {
       "flaws": [
         {
           "name": "Empathic",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "When you successfully cure someone else of a condition, you acquire the condition yourself and must recover from it normally. You can use Healing and Regeneration to cure your own conditions. You can have the Resurrection modifier for Healing, but if you successfully use it, you die! This may not be as bad as it seems if you have Immortality, allowing you to return to life (see the Immortality effect for details)."
         },
         {
           "name": "Limited",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Examples of ways in which Healing may be Limited include: One Type of Damage (such as energy or bludgeoning damage), Objects (in conjunction with Affects Objects), Others (you can't use Healing on yourself), or Self (you can only use Healing on yourself)."
         },
         {
           "name": "Temporary",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "The benefits of your Healing are temporary, lasting for one hour. The subject then regains any damage conditions you healed. These conditions stack with others the subject acquired since the initial healing, which may result in more severe damage or even death."
         }
       ]
@@ -1477,8 +1536,8 @@ window.SAMPLES = {
       "extras": [
         {
           "name": "Independent",
-          "cost": "",
-          "text": "Your active illusions only require a free action to maintain, rather than a standard action. +1costperrank."
+          "cost": "+1 cost per rank",
+          "text": "Your active illusions only require a free action to maintain, rather than a standard action."
         },
         {
           "name": "Selective",
@@ -1489,23 +1548,23 @@ window.SAMPLES = {
       "flaws": [
         {
           "name": "Feedback",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Although Illusion does not have a physical \"manifestation\" per se, it can apply this flaw, in which case a successful damaging attack on one of your illusions causes you to suffer damage, using the guidelines given in the description of the Feedback flaw."
         },
         {
           "name": "Limited to One Subject",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Only a single subject at a time can perceive your Illusion."
         },
         {
           "name": "Ranged",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "It is left to the GM's discretion whether or not Illusion's range can be reduced at all, since being able to perceive the affected area is important in creating and directing the illusion. In order to solely alter your own appearance, see the Morph effect, possibly with the Resistible modifier."
         },
         {
           "name": "Resistible",
-          "cost": "-1 cost per rank",
-          "text": "Illusions Resistible by Will are typically hallucinatory effects projected into the target's mind. This flaw is commonly combined with Selective, so only the targets you choose perceive your illusions. Illusions Resistible by Fortitudemayrepresentahallucinatorydrugorsimilarbiochemical effect. As usual, targets immune to effects targeting the resistance are unaffected by the illusion as well."
+          "cost": "−1 cost per rank",
+          "text": "Illusions Resistible by Will are typically hallucinatory effects projected into the target's mind. This flaw is commonly combined with Selective, so only the targets you choose perceive your illusions. Illusions Resistible by Fortitude may represent a hallucinatory drug or similar biochemical effect. As usual, targets immune to effects targeting the resistance are unaffected by the illusion as well. So Illusions Resistible by Fortitude or Will have no effect on non-living targets, for example."
         }
       ]
     },
@@ -1521,11 +1580,10 @@ window.SAMPLES = {
       "text": "You can recover from death! If your condition becomes dead, you return to life after a time.",
       "perRank": 2,
       "flat": null,
-      "extras": [],
       "flaws": [
         {
           "name": "Limited",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "You must specify a reasonably common effect (or set of uncommon effects) that keeps you from recovering from death, such as beheading, cremation, a stake through the heart, and so forth. Even then, if the effect is somehow removed or reversed (e.g. the stake is removed from your corpse) you may still be able to come back."
         }
       ]
@@ -1572,7 +1630,7 @@ window.SAMPLES = {
       "flaws": [
         {
           "name": "Limited to Half Effect",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "You suffer half the normal effect rather than being entirely immune to it. For environmental effects, you only make checks half as often. For other effects, halve the effect's rank (round down) before determining its resistance check DC, including for things like Impervious."
         }
       ],
@@ -1580,7 +1638,7 @@ window.SAMPLES = {
         {
           "name": "1 rank",
           "rank": "1",
-          "text": "aging, disease, poison, one environmental condition (cold, heat, high pressure, radiation, or vacuum), one type of suffocation (breathe normally underwater or in an alien atmosphere, for example), starvation and thirst, need for sleep, or a rare power descriptor (such as your own powers, a close sibling's powers,…"
+          "text": "aging, disease, poison, one environmental condition (cold, heat, high pressure, radiation, or vacuum), one type of suffocation (breathe normally underwater or in an alien atmosphere, for example), starvation and thirst, need for sleep, or a rare power descriptor (such as your own powers, a close sibling's powers, etc.)."
         },
         {
           "name": "2 ranks",
@@ -1629,24 +1687,54 @@ window.SAMPLES = {
       "extras": [
         {
           "name": "Affects Corporeal",
-          "cost": "",
-          "text": "This extra is required for any effect that works on corporeal targets while you are incorporeal. See the description of this extra for details and cost."
+          "cost": "Flat +1 point per rank",
+          "text": "This extra is required for any effect that works on corporeal targets while you are incorporeal. See Affects Corporeal in the Modifiers tab for details."
         },
         {
           "name": "Affects Others",
-          "cost": "",
-          "text": "This modifier allows you to extend your Insubstantial effect to another character by touch, taking them Insubstantial with you. If you ever withdraw the effect while someone is inside a solid object, see the effect's description for the unpleasant results. +0 or+1costperrank."
+          "cost": "+0 or +1 cost per rank",
+          "text": "This modifier allows you to extend your Insubstantial effect to another character by touch, taking them Insubstantial with you. If you ever withdraw the effect while someone is inside a solid object, see the effect's description for the unpleasant results."
         },
         {
           "name": "Attack",
+          "cost": "+0 or +1 cost per rank",
+          "text": "Applied to Insubstantial, this extra makes it into a close range effect able to turn targets Insubstantial. You must be able to physically touch the target to make an Insubstantial Attack, meaning it must have the Affects Corporeal modifier to use it while you are incorporeal. This modifier is most effective for ranks 2 through 4, since the victim loses some or all ability to interact with the physical world. The default resistance for an Insubstantial Attack is Dodge, although it can be Fortitude or Will, as best suits the effect's descriptors."
+        },
+        {
+          "name": "Continuous",
           "cost": "+1 cost per rank",
-          "text": "Applied to Insubstantial, this extra makes it into a close range effect able to turn targets Insubstantial. You must be able to physically touch the target to make an Insubstantial Attack, meaning it must have the Affects Corporeal modifier to use it while you are incorporeal. This modifier is most effective for ranks 2 through 4, since the victim loses some or all ability to interact with the physical world."
+          "text": "Extending the effect's duration to continuous allows you to remain Insubstantial until you choose to return to your corporeal form."
+        },
+        {
+          "name": "Innate",
+          "cost": "Flat +1 point",
+          "text": "Use this modifier if your character's form is naturally or innately Insubstantial, particularly if the effect is permanent in duration."
+        },
+        {
+          "name": "Precise",
+          "cost": "Flat +1 point",
+          "text": "This modifier allows you to selectively make some portions of your body insubstantial while keeping others substantial (or vice versa). This allows you to do things like reach through a wall, solidify your hand to pick up an object or tap someone on the shoulder (or punch them in the face), and become incorporeal again to withdraw it on the following round."
+        },
+        {
+          "name": "Progressive",
+          "cost": "+0 cost per rank",
+          "text": "You can assume lower ranked forms of Insubstantial, but you must progress through them in order to reach the higher-ranked ones. For example if you have Progressive Insubstantial 3, you can assume fluid, gaseous, or energy forms, but to assume energy form, you must first progress through fluid and gaseous, becoming less and less substantial. Since you can only activate the effect once per turn, it takes you three turns to get there."
+        },
+        {
+          "name": "Reaction",
+          "cost": "+1 cost per rank",
+          "text": "Becoming Insubstantial is normally a free action, meaning you can't switch to an Insubstantial form when surprised or otherwise unable to take action. At the GM's option, applying the Action extra to use Insubstantial as a reaction allows you to switch forms \"reflexively\" in response to such hazards, even if it is not your turn."
+        },
+        {
+          "name": "Subtle",
+          "cost": "Flat +1 or +2 points",
+          "text": "This extra makes your Insubstantial nature less noticeable to observers. Rank 1 requires a Perception check (DC 20) to detect that you are Insubstantial, while 2 ranks mean you look entirely normal in Insubstantial form (which may cause opponents to waste effort on you, not knowing you are immune to their attacks, for example)."
         }
       ],
       "flaws": [
         {
           "name": "Absent Strength",
-          "cost": "Flat -1 point",
+          "cost": "Flat −1 point",
           "text": "This flaw applies only to rank 1 Insubstantial and removes your effective Strength while in that form, leaving you with limited ability to affect the physical world like the higher ranks of the effect."
         },
         {
@@ -1659,7 +1747,7 @@ window.SAMPLES = {
         {
           "name": "Fluid",
           "rank": "1",
-          "text": "You become a fluid mass. You can flow through any sort of opening, under (or around) doors, through keyholes and pipes, and so forth. You cannot pass through watertight seals. You can automatically flow out of any restraint–such asasnareorgrab–thatisnotwatertight."
+          "text": "You become a fluid mass. You can flow through any sort of opening, under (or around) doors, through keyholes and pipes, and so forth. You cannot pass through watertight seals. You can automatically flow out of any restraint–such as a snare or grab–that is not watertight. Soyoucannotflow out of a bubble completely enclosing you, for example, but anything less cannot hold you. You can exert your normal Strength and can still push or carry objects, although your manual dexterity may be limited (at the GM's discretion). A fluid character may attempt to catch a falling person or object, cushioning the fall with the character's flexible form."
         },
         {
           "name": "Gaseous",
@@ -1669,12 +1757,12 @@ window.SAMPLES = {
         {
           "name": "Energy",
           "rank": "3",
-          "text": "You become coherent energy. You have no effective Strength, but have Immunity to Physical Damage. Energy attacks (other than the energy making up your form, to which you have Immunity) damage you normally."
+          "text": "You become coherent energy. You have no effective Strength, but have Immunity to Physical Damage. Energy attacks (other than the energy making up your form, to which you have Immunity) damage you normally. You can pass through solid objects permeable to your type of energy, but energy resistant barriers, like heavy shielding or force fields, block your movement."
         },
         {
           "name": "Incorporeal",
           "rank": "4",
-          "text": "You become an incorporeal phantom. You can pass through solid matter at your normal speed and you have Immunity to Physical and Energy Damage. Sensory effects (other than tactile) and those targeting Will still work on you, as do effects with the Affects Insubstantial modifier."
+          "text": "You become an incorporeal phantom. You can pass through solid matter at your normal speed and you have Immunity to Physical and Energy Damage. Sensory effects (other than tactile) and those targeting Will still work on you, as do effects with the Affects Insubstantial modifier. Choose one other reasonably common effect or descriptor that works on you while you are incorporeal. You have no effective Strength and cannot affect the physical world, except with effects with the Affects Corporeal modifier. Your sensory effects work normally."
         }
       ]
     },
@@ -1714,12 +1802,12 @@ window.SAMPLES = {
       "flaws": [
         {
           "name": "Acrobatics Check Required",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "In order to use Leaping, you must make an Acrobatics skill check (DC 10). Each point your check total exceeds the DC allows you to use 1 rank of Leaping, up to your total rank."
         },
         {
           "name": "Full Power",
-          "cost": "Flat -1 point",
+          "cost": "Flat −1 point",
           "text": "With this flaw, you can only leap your maximum distance; you can make shorter leaps only by not using your Leaping effect at all, just the normal jumping distance for your Strength. This may suit uncontrollable \"leaping\" effects like rocket boosters and the like."
         }
       ]
@@ -1756,17 +1844,17 @@ window.SAMPLES = {
       "flaws": [
         {
           "name": "Ranged",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Luck Control normally requires no attack check; if Ranged, it does."
         },
         {
           "name": "Resistible",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Targets of your Luck Control get a resistance check–usually Dodge or Will–to avoid its effects."
         },
         {
           "name": "Side Effect",
-          "cost": "-1 or -2 cost per rank",
+          "cost": "−1 or −2 cost per rank",
           "text": "As a particular side effect of Luck Control, if your effort to alter luck fails, you suffer a setback without earning a hero point. Effectively the GM gains a \"free\" complication against you."
         }
       ]
@@ -1826,46 +1914,45 @@ window.SAMPLES = {
       "effect": "Perception Ranged, Cumulative Affliction, Resisted by Will",
       "perRank": 4,
       "flat": null,
-      "extras": [],
       "flaws": [
         {
           "name": "Close",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Applied to Ranged Mind Reading, Close Mind Reading requires a close attack check to touch an unwilling target and physical contact throughout the effect's duration; breaking contact ends the effect."
         },
         {
           "name": "Feedback",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "You suffer Feedback if a subject you are reading is harmed, using your Mind Reading rank as the resistance check bonus against the damage. Additionally, you may suffer Feedback at the GM's discretion from reading or experiencing particularly traumatic or emotionally-charged thoughts of memories from the subject."
         },
         {
           "name": "Limited by Language",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "You can only understand the subject's thoughts or memories if you share a common language."
         },
         {
           "name": "Limited to Emotions",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "You can only read or probe for emotions and emotional associations, not coherent thoughts or memories."
         },
         {
           "name": "Limited to Sensory Link",
-          "cost": "",
-          "text": "If you have the Sensory Link extra and this flaw, you can only tap into a subject's senses, you cannot read their thoughts or memories. -1costperrank."
+          "cost": "−1 cost per rank",
+          "text": "If you have the Sensory Link extra and this flaw, you can only tap into a subject's senses, you cannot read their thoughts or memories."
         },
         {
           "name": "Limited to Surface Thoughts",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "You can only read surface thoughts and cannot achieve higher degrees of contact."
         },
         {
           "name": "Ranged",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Ranged Mind Reading requires a ranged attack check in addition to the effect's normal resistance check."
         },
         {
           "name": "Sense-Dependent",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Your Mind Reading is dependent on a sense other than just having to accurately sense the target, such as needing to see his expressions (Sight-Dependent), hear him speak (Hearing-Dependent), smell his changes in biochemistry (Scent-Dependent), and so forth. Alternately, it may be dependent on first being in Mental Communication with the target (see Communication)."
         }
       ]
@@ -1898,8 +1985,7 @@ window.SAMPLES = {
           "cost": "+1 cost per rank",
           "text": "You can \"tap into\" the senses of your subjects, perceiving what they perceive like a Remote Sensing effect (see Remote Sensing) so long as you have at least one degree of contact. Your own senses are inactive while you are using your sensory link and you can only perceive through the senses of one subject at a time."
         }
-      ],
-      "flaws": []
+      ]
     },
     {
       "name": "Morph",
@@ -1922,14 +2008,14 @@ window.SAMPLES = {
         {
           "name": "Metamorph",
           "cost": "Flat +1 point per rank of Metamorph",
-          "text": "Morph only changes your appearance; you still have all the traits of your normal form. This modifier allows you to have an alternate set of traits, essentially a complete alternate character you change into, one set of traits per rank in Metamorph. You can switch between sets of traits at will, once per round, as a free action."
+          "text": "Morph only changes your appearance; you still have all the traits of your normal form. This modifier allows you to have an alternate set of traits, essentially a complete alternate character you change into, one set of traits per rank in Metamorph. You can switch between sets of traits at will, once per round, as a free action. Your other form(s) must have the same point total as you and are subject to the same power level limits. They must also have traits suitable to your Morph effect. For example, if you can only Morph into humanoid forms, then your alternate forms all have to be humanoid."
         }
       ],
       "flaws": [
         {
           "name": "Resistible",
-          "cost": "-1 cost per rank",
-          "text": "A Morph effect Resistible by Will is most likely a mental illusion of some sort. Observers who succeed on the Will resistance check see you as you truly are rather than in your Morph guise. This is in addition to the usual Perception check to penetrate your disguise."
+          "cost": "−1 cost per rank",
+          "text": "A Morph effect Resistible by Will is most likely a mental illusion of some sort. Observers who succeed on the Will resistance check see you as you truly are rather than in your Morph guise. This is in addition to the usual Perception check to penetrate your disguise. If you have the Metamorph extra, then targets that resist your effect treat you as if you had your normal traits, and not those granted by your Metamorph form."
         }
       ]
     },
@@ -1949,12 +2035,12 @@ window.SAMPLES = {
         {
           "name": "Continuous",
           "cost": "+1 cost per rank",
-          "text": "Move Move Object generally cannot have a continuous duration, since it is an active effect and requires at least a modicum of attention to maintain. The GM may allow Continuous Move Object as a variation that is not disrupted when you are unable to maintain it, but that still requires your conscious attention to do anything other than have the affected object hang in midair."
+          "text": "Move Move Object generally cannot have a continuous duration, since it is an active effect and requires at least a modicum of attention to maintain. The GM may allow Continuous Move Object as a variation that is not disrupted when you are unable to maintain it, but that still requires your conscious attention to do anything other than have the affected object hang in midair. There's no change in the cost of the extra, this is just a limitation of the Move Object effect."
         },
         {
           "name": "Damaging",
-          "cost": "Flat +1 point per rank of Improvised",
-          "text": "Your effect can inflict damage, like an application of normal Strength with damage equal to its rank. This includes damaging targets in grabs and making ranged \"strike\" attacks. +1 cost per rank. Improvised Weapon or Throwing Mastery: You are particularly adept at using objects as weapons with your power. Each rank of either advantage increases the damage of objects wielded or thrown using Move Object by 1."
+          "cost": "+1 cost per rank",
+          "text": "Your effect can inflict damage, like an application of normal Strength with damage equal to its rank. This includes damaging targets in grabs and making ranged \"strike\" attacks."
         },
         {
           "name": "Perception",
@@ -1968,30 +2054,30 @@ window.SAMPLES = {
         },
         {
           "name": "Subtle",
-          "cost": "+1 point per rank",
+          "cost": "Flat +1 point per rank",
           "text": "The default version of Move Object involves some noticeable manifestation like a \"tractor beam,\" a glow around your head or hands (along with a corresponding glow around the affected object), big glowing hands, blazing \"energy talons,\" a lasso, whip, or the like. Apply the Subtle modifier for a less noticeable Move Object effect, such as invisible \"psychokinesis\" (which is generally also Perception Range)."
         }
       ],
       "flaws": [
         {
           "name": "Close",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Since Move Object works on things at a distance by definition, it cannot generally be reduced to close ranged. At the GM's discretion, a Close Ranged Move Object effect may represent \"tactile telekinesis\" or a supernatural influence over objects you are able to touch, but such things are usually better represented by the Enhanced Strength effect."
         },
         {
           "name": "Concentration",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Concentration Move Object requires more attention to maintain. You cannot concentrate to increase your lifting capacity or to grab or move another object while you are still \"holding\" your first."
         },
         {
           "name": "Limited Direction",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "You can only move objects in a particular direction or path, such as only up and down (towards and away from the ground), only directly towards or away from you (attraction and repulsion), and so forth. This is useful for \"gravitic\" or \"magnetic\" versions of the effect."
         },
         {
           "name": "Limited Material",
-          "cost": "-2 cost per rank",
-          "text": "You can only move a particular type of object or material, such as only metals, plants, rock, water, and so forth. -1 cost per rank (The GM may allow a -2 cost per rank flaw for a particularly limited type of material, such as only precious metals, leaves, sand, or petroleum)."
+          "cost": "−2 cost per rank",
+          "text": "You can only move a particular type of object or material, such as only metals, plants, rock, water, and so forth. −1 cost per rank (The GM may allow a −2 cost per rank flaw for a particularly limited type of material, such as only precious metals, leaves, sand, or petroleum)."
         }
       ]
     },
@@ -2011,22 +2097,22 @@ window.SAMPLES = {
         {
           "name": "Dimension Travel",
           "rank": "1-3",
-          "text": "You can move instantly from one dimension to another as a move action. For 1 rank, you can move between your home dimension and one other. For 2 ranks you can move between any of a related group of dimensions (mystical dimensions, alien dimensions, etc). For 3 ranks you can travel to any dimension."
+          "text": "You can move instantly from one dimension to another as a move action. For 1 rank, you can move between your home dimension and one other. For 2 ranks you can move between any of a related group of dimensions (mystical dimensions, alien dimensions, etc). For 3 ranks you can travel to any dimension. You can carry up to 50 lbs. (mass rank 0) of additional material with you when you move. If you apply the Increased Mass modifier, you can carry additional mass up to your modifier rank."
         },
         {
           "name": "Environmental Adaptation",
           "rank": "1",
-          "text": "You're adapted to a particular environment, such as underwater, zero gravity, and so forth (see Environmental Hazards, pages 185-187, for details). You suffer none of the normal unfavorable circumstance or movement penalties associated with that environment, moving and acting normally."
+          "text": "You're adapted to a particular environment, such as underwater, zero gravity, and so forth (see Environmental Hazards, pages 185-187, for details). You suffer none of the normal unfavorable circumstance or movement penalties associated with that environment, moving and acting normally. You are still affected by environmental hazards like suffocation, exposure, and so forth. You need the Immunity effect to ignore such things."
         },
         {
           "name": "Permeate",
           "rank": "1-3",
-          "text": "You can pass through solid objects as if they weren't there. For 1 rank, you can move at speed rank -2 through any physical object. For 2 ranks, you can move at speed rank -1 and for 3 ranks, you move at your normal speed through any obstacles."
+          "text": "You can pass through solid objects as if they weren't there. For 1 rank, you can move at speed rank −2 through any physical object. For 2 ranks, you can move at speed rank −1 and for 3 ranks, you move at your normal speed through any obstacles. You cannot breathe while completely inside a solid object, so you either need Immunity to Suffocation or have to hold your breath. You may also need Penetrates Concealment Senses to know where you're going, since you cannot see inside solid objects, either. Permeate is often Limited to a particular substance like earth, ice, or metal, for example."
         },
         {
           "name": "Safe Fall",
           "rank": "1",
-          "text": "So long as you are capable of action, you can fall any distance without harm. You can also stop your fall at any point along a distance so long as there is a handhold or projection for you to grab (such as a ledge, flagpole, branch, etc.)."
+          "text": "So long as you are capable of action, you can fall any distance without harm. You can also stop your fall at any point along a distance so long as there is a handhold or projection for you to grab (such as a ledge, flagpole, branch, etc.). If you have the Wall-crawling power (later in Movement), any surface you can climb provides you with a handhold. Safe Fall may be Limited to only when you are near a surface (such as the side of a building); you're assumed to be using the surface to help slow your fall."
         },
         {
           "name": "Slithering",
@@ -2036,7 +2122,7 @@ window.SAMPLES = {
         {
           "name": "Space Travel",
           "rank": "1-3",
-          "text": "You can travel faster than the speed of light through the vacuum of space (but not in a planetary atmosphere). At rank 1 you can travel to other planets in a solar system."
+          "text": "You can travel faster than the speed of light through the vacuum of space (but not in a planetary atmosphere). At rank 1 you can travel to other planets in a solar system. At rank 2, you can travel to other star systems, while at rank 3, you can visit distant star systems, perhaps even other galaxies! This effect does not provide protection from the rigors of outer space (for that, see the Immunity effect in this chapter)."
         },
         {
           "name": "Sure-Footed",
@@ -2051,17 +2137,17 @@ window.SAMPLES = {
         {
           "name": "Time Travel",
           "rank": "1-3",
-          "text": "You can move through time! For 1 rank, you can move between the present and another fixed point in time (such as 100 years into the past, or 1,000 years into the future). For 2 ranks you can move to any point in the past or any point in the future (but not both). For 3 ranks, you can travel to any point in time."
+          "text": "You can move through time! For 1 rank, you can move between the present and another fixed point in time (such as 100 years into the past, or 1,000 years into the future). For 2 ranks you can move to any point in the past or any point in the future (but not both). For 3 ranks, you can travel to any point in time. Reaching alternate timelines or parallel worlds requires at least 2 ranks of Dimension-Travel. You can carry up to 50 lbs. (mass rank 0) of additional material with you when you time-travel. If you apply the Increased Mass modifier, you can carry additional mass up to your modifier rank."
         },
         {
           "name": "Trackless",
           "rank": "1",
-          "text": "You leave no trail and cannot be tracked using visual senses (although you can still be tracked using scent or other means). You can walk across the surface of soft sand or snow withoutleavingtracksandyouhavetotalconcealmentfrom tremorsense (see Concealment, page 244)."
+          "text": "You leave no trail and cannot be tracked using visual senses (although you can still be tracked using scent or other means). You can walk across the surface of soft sand or snow without leaving tracks and you have total concealment from tremorsense (see Concealment, page 244). Each additional rank renders you trackless to another sense type."
         },
         {
           "name": "Wall-Crawling",
           "rank": "1",
-          "text": "You can climb walls and ceilings at your ground speed rank -1 with no chance of falling and no need for an Athletics check. You are still vulnerable while climbing, however. An additional rank of this effect means you climb at your full speed rank and are not vulnerable while climbing."
+          "text": "You can climb walls and ceilings at your ground speed rank −1 with no chance of falling and no need for an Athletics check. You are still vulnerable while climbing, however. An additional rank of this effect means you climb at your full speed rank and are not vulnerable while climbing."
         },
         {
           "name": "Water-Walking",
@@ -2085,18 +2171,18 @@ window.SAMPLES = {
       "extras": [
         {
           "name": "Affects Insubstantial",
-          "cost": "",
+          "cost": "Not needed",
           "text": "Nullify does not require this modifier to affect insubstantial targets, or the Insubstantial effect itself. You can attempt to nullify the effects of insubstantial targets normally."
         },
         {
           "name": "Alternate Resistance",
           "cost": "+0 cost per rank",
-          "text": "Nullify may require a Fortitude rather than aWill check to represent an effect resisted by health and stamina rather than strength of will."
+          "text": "Nullify may require a Fortitude rather than a Will check to represent an effect resisted by health and stamina rather than strength of will."
         },
         {
           "name": "Area",
           "cost": "+1 cost per rank",
-          "text": "An Area Nullify effect works on all targets in the area. Make a single power check and compare the result against the opposed checks of the targets. Targets lacking effects you can nullify are, naturally, unaffected."
+          "text": "An Area Nullify effect works on all targets in the area. Make a single power check and compare the result against the opposed checks of the targets. Targets lacking effects you can nullify are, naturally, unaffected. If your Area Nullify has a duration longer than instant, choose whether or not the effect remains in the chosen area (affecting anyone entering or leaving it) or moves with the targets hit with the initial effect. There is no difference in cost, but to be able to do both, take one Area Nullify as an Alternate Effect of the other."
         },
         {
           "name": "Broad",
@@ -2117,12 +2203,32 @@ window.SAMPLES = {
           "name": "Effortless",
           "cost": "+1 cost per rank",
           "text": "Trying again after two or more degrees of failure does not require extra effort for you. You can retry a Nullify attempt an unlimited number of times."
+        },
+        {
+          "name": "Precise",
+          "cost": "Flat +1 point",
+          "text": "If you can Nullify multiple effects, this modifier allows you to choose which are nullified and which are not."
+        },
+        {
+          "name": "Randomize",
+          "cost": "+0 cost per rank",
+          "text": "Rather than being countered, the effect(s) targeted by your Nullify acquire the Uncontrolled flaw and go out of control (as dictated by the GM)."
+        },
+        {
+          "name": "Selective",
+          "cost": "+1 cost per rank",
+          "text": "If you have an Area Nullify effect, this extra allows you to choose who in the area is affected, nullifying some targets and not others."
+        },
+        {
+          "name": "Sustained",
+          "cost": "+1 cost per rank",
+          "text": "If this modifier is applied to Concentration Nullify, keeping the countered effect(s) suppressed is only a free action for you each turn."
         }
       ],
       "flaws": [
         {
           "name": "Side Effect",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "If you fail to nullify an effect, you might suffer some kind of \"backlash\" or similar side effect."
         }
       ]
@@ -2153,7 +2259,6 @@ window.SAMPLES = {
       "text": "Protection shields you against damage, giving you +1 to your Toughness defense per rank. So Protection 4 gives you +4 Toughness.",
       "perRank": 1,
       "flat": null,
-      "extras": [],
       "flaws": [
         {
           "name": "Sustained",
@@ -2174,16 +2279,15 @@ window.SAMPLES = {
       "text": "You can perform routine tasks--anything that can be done as a routine check (see Routine Checks in The Basics chapter)--fast, perhaps very fast. Subtract your effect rank from the normal time rank to perform a task to determine how long it takes you.",
       "perRank": 1,
       "flat": null,
-      "extras": [],
       "flaws": [
         {
           "name": "Limited to One Type",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Your Quickness applies to only physical or mental tasks, not both."
         },
         {
           "name": "Limited to One Task",
-          "cost": "-2 cost per rank",
+          "cost": "−2 cost per rank",
           "text": "Your Quickness applies to only one particular task, such as reading, mathematical calculations, and so forth."
         }
       ]
@@ -2210,7 +2314,7 @@ window.SAMPLES = {
       "flaws": [
         {
           "name": "Source",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Your Regeneration only works when you have access to a particular source to replenish yourself, such as blood, electricity, sand, scrap metal, sunlight, and so forth."
         }
       ]
@@ -2231,34 +2335,44 @@ window.SAMPLES = {
         {
           "name": "Dimensional",
           "cost": "Flat +1 point per rank of Dimensional",
-          "text": "This modifier allows you to extend your Remote Sensing into other dimensions with range proximate to your location in that dimension. One rank of Dimensional allows you to sense into a single other dimension, two for a group of related dimensions, and three for any dimension in the setting suitable to your Remote Sensing descriptors."
+          "text": "This modifier allows you to extend your Remote Sensing into other dimensions with range proximate to your location in that dimension. One rank of Dimensional allows you to sense into a single other dimension, two for a group of related dimensions, and three for any dimension in the setting suitable to your Remote Sensing descriptors. Dimensional Remote Sensing for an accurate sense is especially useful for targeting other Dimension effects."
         },
         {
           "name": "No Conduit",
-          "cost": "",
-          "text": "Sensory effects targeted where you have displaced your senses do not affect you, but neither can you"
+          "cost": "+1 cost per rank",
+          "text": "Sensory effects targeted where you have displaced your senses do not affect you, but neither can you use perception ranged effects via your Remote Sensing. Despite the built-in limitation, this is an extra, since it allows you to use your Remote Sensing to observe subjects in relative safety."
+        },
+        {
+          "name": "Simultaneous",
+          "cost": "+1 cost per rank",
+          "text": "You can use both Remote Sensing and your normal senses at the same time, perceiving two locales like \"translucent\" overlays of each other. This means you're more capable of taking physical action while also using your Remote Sensing, although the effect still requires its normal duration to maintain. You are not vulnerable while using your Remote Sensing."
+        },
+        {
+          "name": "Subtle",
+          "cost": "Flat +1 point per rank of Subtle",
+          "text": "Remote Sensing already has a degree of subtlety. Applying 1 rank of Subtle to Remote Sensing increases the DC to notice the effect to 20 + rank or makes it noticeable only to a particular unusual sense (with the usual DC 10 + rank perception check). Subtle 2 makes Remote Sensing completely unnoticeable, as usual."
         }
       ],
       "flaws": [
         {
           "name": "Feedback",
-          "cost": "-1 cost per rank",
-          "text": "With this flaw, damaging attacks directed at where you displaced your senses can affect you. Your sensory-point is considered to have partial cover from attacks and you use your Remote Sensing rank as your Toughness defense against any successful attack. The feedback may be psychosomatic in nature or due to some sort of disruption caused by an assault on the point where you have redirected your senses."
+          "cost": "−1 cost per rank",
+          "text": "With this flaw, damaging attacks directed at where you displaced your senses can affect you. Your sensory-point is considered to have partial cover from attacks and you use your Remote Sensing rank as your Toughness defense against any successful attack. The feedback may be psychosomatic in nature or due to some sort of disruption caused by an assault on the point where you have redirected your senses. Note that sensory effects already work on you via Remote Sensing and this flaw doesn't apply to them."
         },
         {
           "name": "Medium",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "You require a medium for your Remote Sensing, such as shadows, flames, mirrors, open water, television screens, and so forth. You can only perceive locations where your chosen medium exists."
         },
         {
           "name": "Noticeable",
-          "cost": "Flat -1 point",
+          "cost": "Flat −1 point",
           "text": "Remote Sensing with this flaw has an easily noticeable display, like a glowing set of eyes or a phantom image of your face, head, or body at the location you are observing. This manifestation cannot be used for communication, however (for that, take the Communication effect)."
         },
         {
           "name": "Sense-Dependent",
-          "cost": "",
-          "text": "Remote Sensing is already SenseDependent and cannot apply this flaw. Another effect might potentially have the flaw Remote-Sensing Dependent, such as an Affliction that targets only remote viewers observing a target or an area as a means of blocking or deterring them."
+          "cost": "Not applicable",
+          "text": "Remote Sensing is already Sense-Dependent and cannot apply this flaw. Another effect might potentially have the flaw Remote-Sensing Dependent, such as an Affliction that targets only remote viewers observing a target or an area as a means of blocking or deterring them."
         }
       ]
     },
@@ -2287,7 +2401,7 @@ window.SAMPLES = {
         },
         {
           "name": "Dimensional",
-          "cost": "+1 point per rank",
+          "cost": "Flat +1 point per rank",
           "text": "This modifier allows you to extend your senses into other dimensions. It's assumed to apply to all your senses, allowing you to sense your proximate location in the other dimension(s). For a more extended range, use Remote Sensing with this modifier."
         },
         {
@@ -2304,18 +2418,18 @@ window.SAMPLES = {
       "flaws": [
         {
           "name": "Limited",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Some Senses may be Limited to only sensing certain things or only under certain circumstances. As usual, the sense must lose about half its utility to qualify for this flaw, less than that is more likely a particular descriptor associated with the sense and may constitute a complication at the GM's discretion when it comes up in play."
         },
         {
           "name": "Noticeable",
-          "cost": "Flat -1 point",
+          "cost": "Flat −1 point",
           "text": "Senses with this flaw are particularly noticeable in some way: your eyes may glow, for example, or you may emit a noticeable sound, vibration, energy, or the like for use as a sensor."
         },
         {
           "name": "Unreliable",
-          "cost": "",
-          "text": "Some Senses may be unreliable; the GM makes checks for reliability when the sense is used. Two variations of this flaw may apply: in the first, the Senses effect is unreliable, when it doesn't work, the character perceives nothing with that sense."
+          "cost": "−1 cost per rank",
+          "text": "Some Senses may be unreliable; the GM makes checks for reliability when the sense is used. Two variations of this flaw may apply: in the first, the Senses effect is unreliable, when it doesn't work, the character perceives nothing with that sense. In the second, the character's perceptions are unreliable, the sense appears to work, but the character gets the wrong information. For this reason, the GM should make all reliability checks for Senses in secret, just informing the player of what the character does (or does not) notice."
         }
       ],
       "options": [
@@ -2332,22 +2446,22 @@ window.SAMPLES = {
         {
           "name": "Analytical",
           "rank": "1-2",
-          "text": "Beyond even acute, you can perceive specific details about anything you can detect with an analytical sense, such as chemical composition, exact dimensions or mass, frequency of sounds and energy wavelengths, and so forth. You can only apply this effect to an acute sense. Normal senses are not analytical."
+          "text": "Beyond even acute, you can perceive specific details about anything you can detect with an analytical sense, such as chemical composition, exact dimensions or mass, frequency of sounds and energy wavelengths, and so forth. You can only apply this effect to an acute sense. Normal senses are not analytical. Cost is 1 rank for one sense, 2 for an entire sense type."
         },
         {
           "name": "Awareness",
           "rank": "1",
-          "text": "You can sense the use of effects of a particular descriptor with a successful Perception check (DC 10, with -1 to your check per 10 feet range). Examples include Cosmic Awareness, Divine Awareness, Magical Awareness, Mental Awareness, and so forth. You can apply other Sense effects to your Awareness to modify it."
+          "text": "You can sense the use of effects of a particular descriptor with a successful Perception check (DC 10, with −1 to your check per 10 feet range). Examples include Cosmic Awareness, Divine Awareness, Magical Awareness, Mental Awareness, and so forth. You can apply other Sense effects to your Awareness to modify it. Choose the sense type for your Awareness; it is often a mental sense, but doesn't have to be. Awareness counts as an \"exotic sense\" for noticing effects with the first rank of the Subtle modifier (see Subtle under Extras for details)."
         },
         {
           "name": "Communication Link",
           "rank": "1",
-          "text": "You have a link with a particular individual, chosen when you acquire this option, who must also have this ability. The two of you can communicate over any distance like a use of the Communication effect."
+          "text": "You have a link with a particular individual, chosen when you acquire this option, who must also have this ability. The two of you can communicate over any distance like a use of the Communication effect. Choose a sense type as a communication medium when you select this option; mental is common for psychic or empathic links. If you apply the Dimensional modifier to your Communication Link, it extends to other dimensions as well (see Dimensional under Power Modifiers for details)."
         },
         {
           "name": "Counters Concealment",
           "rank": "2",
-          "text": "A sense type with this trait ignores the Concealment effect of a particular descriptor; you sense the subject of the effect normally, as if the Concealment wasn't even there. So if you have vision that Counters Invisibility, for example, then invisible beings are visible to you."
+          "text": "A sense type with this trait ignores the Concealment effect of a particular descriptor; you sense the subject of the effect normally, as if the Concealment wasn't even there. So if you have vision that Counters Invisibility, for example, then invisible beings are visible to you. For 5 ranks, the sense type ignores all Concealment effects, regardless of descriptor. Concealed subjects seem slightly \"off\" to you, enough to know they are concealed to others. This trait does not affect concealment provided by opaque objects, for that, see Penetrates Concealment."
         },
         {
           "name": "Counters Illusion",
@@ -2357,7 +2471,7 @@ window.SAMPLES = {
         {
           "name": "Danger Sense",
           "rank": "1",
-          "text": "When you would normally be surprised in combat, make a Perception check (DC 10): One degree of success means you're not surprised, but can't act during the surprise round (so you don't suffer any conditions of being surprised), while two or more degrees of success means you are not surprised and may act during the…"
+          "text": "When you would normally be surprised in combat, make a Perception check (DC 10): One degree of success means you're not surprised, but can't act during the surprise round (so you don't suffer any conditions of being surprised), while two or more degrees of success means you are not surprised and may act during the surprise round (if any). Failure means you are surprised (although, if you have Uncanny Dodge, you are not vulnerable). The GM may raise the DC of the Danger Sense check in some circumstances. Choose a sense type for your Danger Sense. Sensory effects targeting that sense also affect your Danger Sense ability and may \"blind\" it."
         },
         {
           "name": "Darkvision",
@@ -2367,7 +2481,7 @@ window.SAMPLES = {
         {
           "name": "Detect",
           "rank": "1-2",
-          "text": "You can sense a particular item or effect by touch with a Perception check. Detect has no range and only indicates the presence or absence of something (being neither acute nor accurate). Choose what sense type your Detect falls under (often mental)."
+          "text": "You can sense a particular item or effect by touch with a Perception check. Detect has no range and only indicates the presence or absence of something (being neither acute nor accurate). Choose what sense type your Detect falls under (often mental). For 2 ranks you can detect things at range (with the normal −1 per 10 feet modifier to your Perception check)."
         },
         {
           "name": "Direction Sense",
@@ -2382,12 +2496,12 @@ window.SAMPLES = {
         {
           "name": "Extended",
           "rank": "1",
-          "text": "You have a sense that operates at greater than normal range. Your range with the sense–the distance used to determine penalties to your Perception check–is increased by a factor of 10."
+          "text": "You have a sense that operates at greater than normal range. Your range with the sense–the distance used to determine penalties to your Perception check–is increased by a factor of 10. Each additional time you apply this option, your range increases by an additional factor of 10, so 1 rank means you have a −1 to Perception checks per 100 feet, 2 ranks makes it −1 per 1,000 feet, and so on. An extended sense may be limited by conditions like the horizon and physical barriers between you and the subject, unless it also Penetrates Concealment."
         },
         {
           "name": "Infravision",
           "rank": "1",
-          "text": "You can see in the infrared portion of the spectrum, allowing you to see heat patterns. Darkness does not provide concealment for objects differing in temperature from their surroundings. If you have the Track effect, you can track warm creatures by the faint heat trails they leave behind."
+          "text": "You can see in the infrared portion of the spectrum, allowing you to see heat patterns. Darkness does not provide concealment for objects differing in temperature from their surroundings. If you have the Track effect, you can track warm creatures by the faint heat trails they leave behind. The Gamemaster is the final judge on how long the trail remains visible."
         },
         {
           "name": "Low-Light Vision",
@@ -2407,17 +2521,17 @@ window.SAMPLES = {
         {
           "name": "Postcognition",
           "rank": "4",
-          "text": "Your senses extend into the past, allowing you to perceive events that took place previously. You can make Perception checks to pick up on past information in an area or from a subject."
+          "text": "Your senses extend into the past, allowing you to perceive events that took place previously. You can make Perception checks to pick up on past information in an area or from a subject. The Gamemaster sets the DC for these checks based on how obscure and distant in the past the information is, from DC 15 (for a vague vision that may or may not be accurate) to DC 30 (for near complete knowledge of a particular past event as if you were actually present). Your normal (present-day) senses don't work while you're using Postcognition; your awareness is focused on the past. Your postcognitive visions last for as long as you concentrate."
         },
         {
           "name": "Precognition",
           "rank": "4",
-          "text": "Your senses extend into the future, allowing you to perceive events that may happen. Your precognitive visions represent possible futures. If circumstances change, then the vision may not come to pass. When you use this ability, the Gamemaster chooses what information to impart."
+          "text": "Your senses extend into the future, allowing you to perceive events that may happen. Your precognitive visions represent possible futures. If circumstances change, then the vision may not come to pass. When you use this ability, the Gamemaster chooses what information to impart. Your visions may be obscure and cryptic, open to interpretation. The Gamemaster may require appropriate Perception skill checks for you to pick up on particularly detailed information, with a DC ranging from 15 to 30 or more. The GM can also activate your Precognition to impart specific information to you as an adventure hook or plot device."
         },
         {
           "name": "Radio",
           "rank": "1",
-          "text": "You can \"hear\" radio frequencies including AM, FM, television, cellular, police bands, and so forth."
+          "text": "You can \"hear\" radio frequencies including AM, FM, television, cellular, police bands, and so forth. This allows you to pick up on Radio Communication (see the Communication effect)."
         },
         {
           "name": "Radius",
@@ -2427,7 +2541,7 @@ window.SAMPLES = {
         {
           "name": "Rapid",
           "rank": "1",
-          "text": "You can read or take in information from a sense faster than normal: each rank increases your perception speed by a factor of 10 (x10, x100, etc.) with a single sense, double cost for an entire sense type."
+          "text": "You can read or take in information from a sense faster than normal: each rank increases your perception speed by a factor of 10 (x10, x100, etc.) with a single sense, double cost for an entire sense type. You can use rapid vision to speedread, pick up on rapid flickering between frames of a film, watch video replays in fast-forward speeds, and such, rapid hearing to listen to time-compressed audio \"blips,\" and so forth."
         },
         {
           "name": "Time Sense",
@@ -2436,8 +2550,8 @@ window.SAMPLES = {
         },
         {
           "name": "Tracking",
-          "rank": "1",
-          "text": "You can follow trails and track using a particular sense. Basic DC to follow a trail is 10, modified by circumstances, as the GM sees fit. You move at your speed rank -1 while tracking."
+          "rank": "1-2",
+          "text": "You can follow trails and track using a particular sense. Basic DC to follow a trail is 10, modified by circumstances, as the GM sees fit. You move at your speed rank −1 while tracking. For 2 ranks, you can move at full normal speed while tracking."
         },
         {
           "name": "Ultra-Hearing",
@@ -2481,15 +2595,14 @@ window.SAMPLES = {
         {
           "name": "Atomic",
           "cost": "Flat +1 point",
-          "text": "At Shrinking 20 (and size rank -7), you can shrink down to the molecular or even atomic level, allowing you to pass through solid objects by slipping between their atoms. It takes at least a full turn to do so, possibly longer for larger objects. You're effectively immune to damage and many effects at this scale, since you are essentially shifted out of the ordinary universe."
+          "text": "At Shrinking 20 (and size rank −7), you can shrink down to the molecular or even atomic level, allowing you to pass through solid objects by slipping between their atoms. It takes at least a full turn to do so, possibly longer for larger objects. You're effectively immune to damage and many effects at this scale, since you are essentially shifted out of the ordinary universe. The GM decides if a particular effect can reach you at the atomic level. If you have this extra, you might also acquire a Dimensional Travel effect allowing you to shift into a sub-atomic \"universe\" or similar realm."
         },
         {
           "name": "Normal Strength",
           "cost": "+1 cost per rank",
           "text": "You retain your full Strength, Speed, and Intimidation while shrunk."
         }
-      ],
-      "flaws": []
+      ]
     },
     {
       "name": "Sleep",
@@ -2586,23 +2699,43 @@ window.SAMPLES = {
         {
           "name": "Heroic",
           "cost": "+2 cost per rank",
-          "text": "The creatures you summon are not subject to the minion rules, but treated like normal non-player characters. Additionally, they do not have the dazed condition and take a full set of actions each round. Do not apply the Active modifier to Heroic minions, as this modifier already includes it."
+          "text": "The creatures you summon are not subject to the minion rules, but treated like normal non-player characters. Additionally, they do not have the dazed condition and take a full set of actions each round. Do not apply the Active modifier to Heroic minions, as this modifier already includes it. Gamemasters should be particularly cautious about allowing this extra for Summon effects used by player characters, especially ones summoning more than one minion."
         },
         {
           "name": "Horde",
           "cost": "+1 cost per rank",
           "text": "If you have Multiple Minions (see following) you may take a standard action to summon any number of minions up to your maximum amount. You are vulnerable (see the Distracting flaw) until the start of your next turn when summoning a horde."
+        },
+        {
+          "name": "Mental Link",
+          "cost": "Flat +1 point",
+          "text": "You have a mental link with your minions, allowing you to communicate with them and issue orders telepathically like the Communication Link effect (see the Senses effects in this chapter)."
+        },
+        {
+          "name": "Multiple Minions",
+          "cost": "+2 cost per rank",
+          "text": "You can summon more than one minion. Each application of this extra doubles your total number of minions. So, for example, with Summon 6, you summon a single 90-point minion. With Multiple Minions 1, you can summon two 90-point minions, with Multiple Minions 2, four minions, and so forth. It requires a standard action to summon each minion unless you also have the Horde extra (see previous)."
+        },
+        {
+          "name": "Sacrifice",
+          "cost": "Flat +1 point",
+          "text": "When you are hit with an effect requiring a resistance check, you can spend a hero point to shift it to one of your minions instead. The minion must be within range of the effect and a viable target. Needless to say, this is not a particularly heroic ability. In fact, the GM may wish to restrict it to villains or non-player characters (in which case a hero earns a hero point when a villain uses this extra to avoid an effect by sacrificing a minion)."
+        },
+        {
+          "name": "Variable Type",
+          "cost": "+1 or +2 cost per rank",
+          "text": "Minions are normally identical in terms of traits, although they may differ cosmetically. With this modifier you can summon different minions of a general type (like elementals, birds, fish, etc.), or even a broad type (like animals, demons, humanoids, etc.). A general type costs +1 per rank, a broad type +2 per rank."
         }
       ],
       "flaws": [
         {
           "name": "Attitude",
-          "cost": "-2 cost per rank",
-          "text": "Your summoned minions are less than cooperative: indifferent or even unfriendly. You can use interaction skills and other effects to get your summoned minions to cooperate, but success is by no means assured! Indifferent: -1 cost per rank. Unfriendly:."
+          "cost": "−2 cost per rank",
+          "text": "Your summoned minions are less than cooperative: indifferent or even unfriendly. You can use interaction skills and other effects to get your summoned minions to cooperate, but success is by no means assured! Indifferent: −1 cost per rank. Unfriendly:."
         },
         {
           "name": "Resistible",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "Your minions get an appropriate resistance check (typically Will) against (DC 10 + Summon rank) to avoid being summoned. If they successfully resist, you cannot attempt to summon them again in that scene without using extra effort."
         }
       ]
@@ -2686,12 +2819,12 @@ window.SAMPLES = {
       "flaws": [
         {
           "name": "Limited to Extended",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "You can only make extended teleports. You must have the Extended extra, and this flaw effectively makes it a +0 modifier."
         },
         {
           "name": "Medium",
-          "cost": "-1 cost per rank",
+          "cost": "−1 cost per rank",
           "text": "You require a medium for your teleportation, such as electrical or telephone wires, root structures, waterways, shadows, flames, mirrors, and so forth. You can only teleport from and to locations where your medium exists."
         }
       ]
@@ -2707,7 +2840,30 @@ window.SAMPLES = {
       "cost": "2-5 per rank",
       "text": "You can change objects into other objects, altering their shape or material composition in the process. You must touch the chosen object, which requires a close attack check if the object is held or worn by another character.",
       "perRank": 5,
-      "flat": null
+      "flat": null,
+      "options": [
+        {
+          "name": "One into one",
+          "rank": "2 per rank",
+          "text": "Transform one thing or substance into one other thing or substance, such as metal into wood, iron into glass, or broken objects into repaired ones."
+        },
+        {
+          "name": "Group into one, or one into group",
+          "rank": "3 per rank",
+          "text": "Transform a broad group of things into a single result (any metal into gold, for example) or a single target into any of a broad group (one type of metal, such as lead, into any other metal, water into other liquids, and so forth)."
+        },
+        {
+          "name": "Group into group",
+          "rank": "4 per rank",
+          "text": "Transform a broad group of targets into one of a broad group of results (solids into other solids, for example)."
+        },
+        {
+          "name": "Anything into anything",
+          "rank": "5 per rank",
+          "text": "Transform any material into anything else."
+        }
+      ],
+      "optionsHead": "Cost"
     },
     {
       "name": "Variable",
@@ -2741,13 +2897,13 @@ window.SAMPLES = {
       "flaws": [
         {
           "name": "Limited",
-          "cost": "",
-          "text": "As noted in the description, a Variable effect must be limited by certain descriptors by default. To qualify for this flaw, the effect must be even more limited. This is highly situational and left to the Gamemaster's judgment. An example is a Variable effect only able to provide Enhanced Skills; in most settings, this is Limited."
+          "cost": "−1 (or more) cost per rank",
+          "text": "As noted in the description, a Variable effect must be limited by certain descriptors by default. To qualify for this flaw, the effect must be even more limited. This is highly situational and left to the Gamemaster's judgment. An example is a Variable effect only able to provide Enhanced Skills; in most settings, this is Limited. However, in settings where powers are rare and most characters rely on skills, it might not be. Conversely, a Variable effect prohibited from providing Enhanced Skills, but able to provide a wide range of other effects, isn't particularly Limited, just defined by its descriptors."
         },
         {
           "name": "Slow",
-          "cost": "-1 cost per rank",
-          "text": "You can only reconfigure your Variable effect outside ofactiontime. Youmightneedaccesstoalab,arsenal,spellbook, or other special equipment, or need to perform certain procedures or rituals. It takes at least a minute, possibly as long as an hour or more."
+          "cost": "−1 cost per rank",
+          "text": "You can only reconfigure your Variable effect outside of action time. You might need access to a lab, arsenal, spellbook, or other special equipment, or need to perform certain procedures or rituals. It takes at least a minute, possibly as long as an hour or more. The GM sets the specific time in cases where it matters, but it should be short enough that you can reconfigure between scenes in a game, but long enough that you effectively cannot do it during action time. The GM may allow you to spend a hero point to reconfigure your Variable effect during action time as a power stunt, if circumstances warrant it."
         }
       ]
     },
@@ -2758,8 +2914,8 @@ window.SAMPLES = {
       "action": "Standard",
       "range": "Close",
       "duration": "Instant",
-      "resist": "Fort.",
-      "cost": "or Will 1 per rank",
+      "resist": "Fortitude or Will",
+      "cost": "1 per rank",
       "text": "You can temporarily lower one of a target's traits, chosen when this effect is acquired. You must touch the target, making a normal close attack check.",
       "perRank": 1,
       "flat": null,
@@ -2797,15 +2953,14 @@ window.SAMPLES = {
         {
           "name": "Selective",
           "cost": "+1 cost per rank",
-          "text": "This extra is applied to an AreaWeaken so it only affects some targets and not others. Combined with Precise (previously), you can use an Area Weaken to selectively affect only certain traits of certain targets."
+          "text": "This extra is applied to an Area Weaken so it only affects some targets and not others. Combined with Precise (previously), you can use an Area Weaken to selectively affect only certain traits of certain targets."
         },
         {
           "name": "Simultaneous",
-          "cost": "",
-          "text": "If applied to a Broad Weaken, this extra allows it to affect all of the traits in its set at the same time. Each trait loses the difference between the resistance check result and the DC in power points on a failed check. So a SimultaneousWeaken Fire Effects subtracts points from every fire effect the target possesses with a single attack. The effect must be Broad to apply this modifier. +1costperrank."
+          "cost": "+1 cost per rank",
+          "text": "If applied to a Broad Weaken, this extra allows it to affect all of the traits in its set at the same time. Each trait loses the difference between the resistance check result and the DC in power points on a failed check. So a Simultaneous Weaken Fire Effects subtracts points from every fire effect the target possesses with a single attack. The effect must be Broad to apply this modifier."
         }
-      ],
-      "flaws": []
+      ]
     }
   ],
   "complications": [
@@ -2954,33 +3109,33 @@ window.SAMPLES = {
     "extras": [
       {
         "name": "Accurate",
-        "cost": "Flat 1 point per rank",
-        "text": "An effect with this extra is especially accurate; you get +2 per Accurate rank to attack checks made with it. The power level limits maximum attack bonus with any given effect."
+        "cost": "Flat +1 point per rank",
+        "text": "An effect with this extra is especially accurate; you get +2 per Accurate rank to attack checks made with it. The power level limits maximum attack bonus with any given effect. AFFECTS CORPOREAL FLAT · 1 POINT PER RANK An incorporeal being can use an effect with this extra on the corporeal world (see the Insubstantial effect description). When an effect is used against a corporeal target, the effect's rank is equal to the rank of this extra, up to a maximum of the effect's full rank."
       },
       {
         "name": "Affects Corporeal",
-        "cost": "Flat 1 point per rank",
-        "text": "An incorporeal being can use an effect with this extra on the corporeal world (see the Insubstantial effect description). When an effect is used against a corporeal target, the effect's rank is equal to the rank of this extra, up to a maximum of the effect's full rank."
+        "cost": "Flat +1 point per rank",
+        "text": "An incorporeal being can use an effect with this extra on the corporeal world (see the Insubstantial effect description). When an effect is used against a corporeal target, the effect's rank is equal to the rank of this extra, up to a maximum of the effect's full rank. Characters with lower ranks 1−3 of Insubstantial do not require this extra for their effects to work on the physical world, although they can apply it to their Strength rank to allow them to exert some Strength while Insubstantial."
       },
       {
         "name": "Affects Insubstantial",
-        "cost": "Flat 1 or 2 points",
+        "cost": "Flat +1 or +2 points",
         "text": "An effect with this extra works on insubstantial targets, in addition to having its normal effect on corporeal targets. Rank 1 allows the effect to work at half its normal rank against insubstantial targets (rounded down); rank 2 allows the effect to function at its full rank against them."
       },
       {
         "name": "Affects Objects",
         "cost": "+0 or +1 cost per rank",
-        "text": "This modifier allows effects normally resisted by Fortitude to work on non-living objects (those with no Stamina). Generally, this extra applies to effects like Heal or Weaken, allowing them to work on objects in the same way as they do living creatures. If the effect Affects Only Objects, working on objects but not on living creatures, it has a net modifier of +0."
+        "text": "This modifier allows effects normally resisted by Fortitude to work on non-living objects (those with no Stamina). Generally, this extra applies to effects like Heal or Weaken, allowing them to work on objects in the same way as they do living creatures. If the effect Affects Only Objects, working on objects but not on living creatures, it has a net modifier of +0. Objects do not get resistance checks; the effect works on the targeted object at its maximum degree of success."
       },
       {
         "name": "Affects Others",
         "cost": "+0 or +1 cost per rank",
-        "text": "This extra allows you to give someone else use of a personal effect. You must touch the subject as a standard action, and they have control over their use of the effect, although you can withdraw it when you wish as a free action. If you are unable to maintain the effect, it stops working, even if someone else is using it. Both you and your subject(s) can use the effect simultaneously."
+        "text": "This extra allows you to give someone else use of a personal effect. You must touch the subject as a standard action, and they have control over their use of the effect, although you can withdraw it when you wish as a free action. If you are unable to maintain the effect, it stops working, even if someone else is using it. Both you and your subject(s) can use the effect simultaneously. If the effect Affects Only Others, and not you, it has a net modifier of +0. ALTERNATE EFFECT FLAT · 1 OR 2 POINTS This modifier allows you to \"swap-out\" the effect for an entire other, alternate, effect!"
       },
       {
         "name": "Alternate Effect",
-        "cost": "Flat 1 or 2 points",
-        "text": "This modifier allows you to \"swap-out\" the effect for an entire other, alternate, effect! For example, a Damage effect with the descriptor of \"laser\" might have a visual Dazzle as an Alternate Effect: the same light beam can be used to damage or blind a target, just not both at once. Think of Alternate Effects as different \"settings\" for a power."
+        "cost": "Flat +1 or +2 points",
+        "text": "This modifier allows you to \"swap-out\" the effect for an entire other, alternate, effect! For example, a Damage effect with the descriptor of \"laser\" might have a visual Dazzle as an Alternate Effect: the same light beam can be used to damage or blind a target, just not both at once. Think of Alternate Effects as different \"settings\" for a power. (For combinations of effects that work simultaneously, see the Linked modifier in this section.) A set of Alternate Effects is called an array. An Alternate Effect can have any rank, or combination of modifiers."
       },
       {
         "name": "Alternate Resistance",
@@ -2990,37 +3145,37 @@ window.SAMPLES = {
       {
         "name": "Area",
         "cost": "+1 cost per rank",
-        "text": "This extra allows an effect that normally works on a single target to affect an area. No attack check is needed; the effect simply fills the designated area, based on the type of modifier. Potential targets in the area are permitted a Dodge resistance check (DC 10 + effect rank) to avoid some of the effect (reflecting ducking for cover, dodging"
+        "text": "This extra allows an effect that normally works on a single target to affect an area. No attack check is needed; the effect simply fills the designated area, based on the type of modifier. Potential targets in the area are permitted a Dodge resistance check (DC 10 + effect rank) to avoid some of the effect (reflecting ducking for cover, dodging out of the way, and so forth). A successful resistance check reduces the Area effect to half its normal rank against that target (round down, minimum of 1 rank). Shape: Choose one of the following options: Burst: The effect fills a sphere with a 30-foot radius (distance rank 0)."
       },
       {
         "name": "Attack",
         "cost": "+0 cost per rank",
-        "text": "This extra applies to personal range effects, making them into attack effects. Examples include Shrinking and Teleport, causing a target to shrink or teleport away, respectively. Unlike most extras, the effect's cost does not change, although it does work differently. The effect no longer works on you (so a Teleport Attack can't be used to teleport yourself, for example)."
+        "text": "This extra applies to personal range effects, making them into attack effects. Examples include Shrinking and Teleport, causing a target to shrink or teleport away, respectively. Unlike most extras, the effect's cost does not change, although it does work differently. The effect no longer works on you (so a Teleport Attack can't be used to teleport yourself, for example). It affects one creature of any size or 50 lbs. of inanimate mass. The effect has close range and requires a standard action and an attack check to touch the subject."
       },
       {
         "name": "Contagious",
         "cost": "+1 cost per rank",
-        "text": "Contagious effects work on both the target and anyone coming into contact with the target. New targets resist the effect normally. They also become contagious, and the effect lingers until all traces of it have been eliminated. A Contagious effect is also eliminated if its duration expires."
+        "text": "Contagious effects work on both the target and anyone coming into contact with the target. New targets resist the effect normally. They also become contagious, and the effect lingers until all traces of it have been eliminated. A Contagious effect is also eliminated if its duration expires. Examples of effects with this extra include \"sticky\" Afflictions trapping anyone touching them, disease- or toxin-based Weaken effects, or even a Nullify effect spreading from one victim to another. DIMENSIONAL FLAT · 1-3 POINTS This modifier allows an effect to work on targets in other dimensions (if any exist in the series)."
       },
       {
         "name": "Dimensional",
-        "cost": "Flat 1-3 points",
-        "text": "This modifier allows an effect to work on targets in other dimensions (if any exist in the series). You affect your proximate location in the other dimension as if you were actually there, figuring range modifiers from that point. One rank in Dimensional can affect a single other dimension."
+        "cost": "Flat +1 to +3 points",
+        "text": "This modifier allows an effect to work on targets in other dimensions (if any exist in the series). You affect your proximate location in the other dimension as if you were actually there, figuring range modifiers from that point. One rank in Dimensional can affect a single other dimension. Two ranks can affect any of a related group of dimensions (mythic dimensions, mystic dimensions, fiendish planes, and so forth). Three ranks can reach into any other dimension in the setting. For many effects, you may need a Dimensional Remote Sensing effect to target them. Targets in other dimensions you cannot sense have total concealment from you."
       },
       {
         "name": "Extended Range",
-        "cost": "Flat 1 point per rank",
-        "text": "This modifier extends the distance over which a ranged effect works. Each rank of Extended Range doubles all of the effect's range categories. So 1 rank makes short range (rank x 50 ft.), medium range (rank x 100 ft.) and long range (rank x 200 ft.). Each additional rank further doubles range."
+        "cost": "Flat +1 point per rank",
+        "text": "This modifier extends the distance over which a ranged effect works. Each rank of Extended Range doubles all of the effect's range categories. So 1 rank makes short range (rank x 50 ft.), medium range (rank x 100 ft.) and long range (rank x 200 ft.). Each additional rank further doubles range. The GM may set limits on the maximum Extended Range an effect can have; as a general guideline, effects used on a planetary surface are limited to the distance to the horizon (beyond which the curvature of the planet makes it impossible to see anything to target it). On Earth at sea level, this is roughly three miles (distance rank 10)."
       },
       {
         "name": "Feature",
-        "cost": "Flat 1 point per rank",
-        "text": "The Feature effect (see page 160) can also serve as an effect modifier, essentially adding on some minor additional capability or benefit to a basic effect. Although listed here as an extra, this is essentially the same as having the Feature Linked to the base effect (see the Linked modifier later in this section); the Feature is an intrinsic part of the overall power, rather than separate."
+        "cost": "Flat +1 point per rank",
+        "text": "The Feature effect (see page 160) can also serve as an effect modifier, essentially adding on some minor additional capability or benefit to a basic effect. Although listed here as an extra, this is essentially the same as having the Feature Linked to the base effect (see the Linked modifier later in this section); the Feature is an intrinsic part of the overall power, rather than separate. As with the Feature effect, a Feature extra should be significant enough to be worth at least 1 power point and not solely based on the power's descriptors."
       },
       {
         "name": "Homing",
-        "cost": "Flat 1 point per rank",
-        "text": "This modifier grants a ranged effect an additional opportunity to hit. If an attack check with a Homing effect fails, it attempts to hit again on the start of your next turn, requiring only a free action to maintain and allowing you to take other actions, including making another attack. Each rank in Homing grants the effect one additional attack check, but it still only gets one check per round."
+        "cost": "Flat +1 point per rank",
+        "text": "This modifier grants a ranged effect an additional opportunity to hit. If an attack check with a Homing effect fails, it attempts to hit again on the start of your next turn, requiring only a free action to maintain and allowing you to take other actions, including making another attack. Each rank in Homing grants the effect one additional attack check, but it still only gets one check per round. The Homing effect uses the same accurate sense as the original attack to \"track\" its target, so concealment effective against that sense may confuse the effect and cause it to miss."
       },
       {
         "name": "Impervious",
@@ -3030,82 +3185,82 @@ window.SAMPLES = {
       {
         "name": "Increased Duration",
         "cost": "+1 cost per rank",
-        "text": "Effects have a standard duration: instant, sustained, continuous, or permanent. See Duration at the start of this chapter for details. This modifier increases an effect's duration. Choose one of the following options: Concentration: When applied to an instant duration effect, this modifier makes it maintainable with concentration, taking a standard action each turn to do so."
+        "text": "Effects have a standard duration: instant, sustained, continuous, or permanent. See Duration at the start of this chapter for details. This modifier increases an effect's duration. Choose one of the following options: Concentration: When applied to an instant duration effect, this modifier makes it maintainable with concentration, taking a standard action each turn to do so. If the effect requires an initial attack check, no additional attack check is needed to maintain it on a target, but subsequent rounds of effect also do not benefit from critical hits."
       },
       {
         "name": "Increased Mass",
-        "cost": "Flat 1 point per rank",
-        "text": "This modifier may apply to an effect that allows you to carry or affect a set amount of mass, typically a movement effect like DimensionalTravel orTeleport. Each rank of this extra increases the mass rank you can carry or move with the effect by 1. So Increased Mass 3 onTeleport allows you to carry up to 400 lbs. of extra mass with you when you teleport, for example."
+        "cost": "Flat +1 point per rank",
+        "text": "This modifier may apply to an effect that allows you to carry or affect a set amount of mass, typically a movement effect like Dimensional Travel or Teleport. Each rank of this extra increases the mass rank you can carry or move with the effect by 1. So Increased Mass 3 on Teleport allows you to carry up to 400 lbs. of extra mass with you when you teleport, for example."
       },
       {
         "name": "Increased Range",
         "cost": "+1 cost per rank",
-        "text": "Effects have a standard range: personal, close, ranged, or perception. See Range at the start of this chapter for details. This modifier increases an effect's range. Choose one of the following options. Increasing the range of an effect from personal to close requires either the Affects Others or Attack extras (see their descriptions)."
+        "text": "Effects have a standard range: personal, close, ranged, or perception. See Range at the start of this chapter for details. This modifier increases an effect's range. Choose one of the following options. Increasing the range of an effect from personal to close requires either the Affects Others or Attack extras (see their descriptions). Making a close effect into a perception ranged effect requires two applications of this extra, for +2 cost per rank. Ranged: Applied to a close effect, this modifier makes it a ranged effect. Perception: When applied to a ranged effect, this modifier makes it perception range."
       },
       {
         "name": "Incurable",
-        "cost": "Flat 1 point",
-        "text": "Effects such as Healing and Regeneration cannot heal the damage caused by an effect with this modifier; the target must recover at the normal rate. Effects with the Persistent extra can heal Incurable damage."
+        "cost": "Flat +1 point",
+        "text": "Effects such as Healing and Regeneration cannot heal the damage caused by an effect with this modifier; the target must recover at the normal rate. Effects with the Persistent extra can heal Incurable damage. INDIRECT FLAT · 1-4 POINTS A ranged effect with this modifier can originate from a point other than the user, ignoring cover between the user and the target, such as walls and other intervening barriers, so long as they do not provide cover between the effect's origin point and the target. An Indirect effect normally originates from a fixed point directed away from you."
       },
       {
         "name": "Indirect",
-        "cost": "Flat 1-4 points",
-        "text": "A ranged effect with this modifier can originate from a point other than the user, ignoring cover between the user and the target, such as walls and other intervening barriers, so long as they do not provide cover between the effect's origin point and the target. An Indirect effect normally originates from a fixed point directed away from you."
+        "cost": "Flat +1 to +4 points",
+        "text": "A ranged effect with this modifier can originate from a point other than the user, ignoring cover between the user and the target, such as walls and other intervening barriers, so long as they do not provide cover between the effect's origin point and the target. An Indirect effect normally originates from a fixed point directed away from you. In some cases, an Indirect effect may count as a surprise attack (see Surprise Attack, page 251). Indirect 1: the effect originates from a fixed point away from you. Indirect 2: the effect can come from any point away from you or a fixed point in a fixed direction (notaway from you)."
       },
       {
         "name": "Innate",
-        "cost": "Flat 1 point",
-        "text": "An effect with this modifier is an innate part of your nature and unaffected by Nullify (see the Nullify effect in this chapter). Gamemasters should exercise caution in allowing the application of Innate; the effect must be a truly inborn or essential trait, such as an elephant's size or a ghost's incorporeal nature. If the effect is not something normal to the character's species or type, it probably isn't innate."
+        "cost": "Flat +1 point",
+        "text": "An effect with this modifier is an innate part of your nature and unaffected by Nullify (see the Nullify effect in this chapter). Gamemasters should exercise caution in allowing the application of Innate; the effect must be a truly inborn or essential trait, such as an elephant's size or a ghost's incorporeal nature. If the effect is not something normal to the character's species or type, it probably isn't innate. INSIDIOUS FLAT · 1 POINT This modifier is similar to the Subtle modifier (later in this section), except Insidious makes the result of an effect harder to detect rather than the effect itself."
       },
       {
         "name": "Insidious",
-        "cost": "Flat 1 point",
-        "text": "This modifier is similar to the Subtle modifier (later in this section), except Insidious makes the result of an effect harder to detect rather than the effect itself. For example, a target suffering from Insidious Damage isn't even aware he's been damaged. Someone affected by an Insidious Weaken feels fine until some deficiency makes it obvious that he's weaker, and so forth."
+        "cost": "Flat +1 point",
+        "text": "This modifier is similar to the Subtle modifier (later in this section), except Insidious makes the result of an effect harder to detect rather than the effect itself. For example, a target suffering from Insidious Damage isn't even aware he's been damaged. Someone affected by an Insidious Weaken feels fine until some deficiency makes it obvious that he's weaker, and so forth. A target of an Insidious effect may remain unaware of the danger until it's too late!"
       },
       {
         "name": "Linked",
-        "cost": "Flat 0 points",
-        "text": "This modifier applies to two or more effects, linking them together so they only work in conjunction as one. The Linked effects must operate at the same range. The action required to use the combined effects is the longest of its components and they use a single attack check (if one is required) and resistance check (if both effects use the same type of check)."
+        "cost": "Flat +0 points",
+        "text": "This modifier applies to two or more effects, linking them together so they only work in conjunction as one. The Linked effects must operate at the same range. The action required to use the combined effects is the longest of its components and they use a single attack check (if one is required) and resistance check (if both effects use the same type of check). If the effects have different resistances, targets check against each effect separately. Different Alternate Effects cannot be Linked since they can't be used at the same time by definition."
       },
       {
         "name": "Multiattack",
         "cost": "+1 cost per rank",
-        "text": "A Multiattack effect allows you to hit multiple targets, or a single target multiple times, in the same standard action. Multiattack can apply to any effect requiring an attack check. There are three ways in which a Multiattack effect can be used:"
+        "text": "A Multiattack effect allows you to hit multiple targets, or a single target multiple times, in the same standard action. Multiattack can apply to any effect requiring an attack check. There are three ways in which a Multiattack effect can be used: Single target: To use a Multiattack against a single target, make your attack check normally. If successful, increase the attack's resistance check DC by +2 for two degrees of success, and +5 for three or more. This circumstance bonus does not count against power level limits."
       },
       {
         "name": "Penetrating",
-        "cost": "Flat 1 point per rank",
-        "text": "Your effect overcomes Impervious Resistance to a degree; the target must make a resistance check against an effect rank equal to your Penetrating rank. So, if a rank 4 (Penetrating 2) effect hits a target with Impervious 9, the target must resist a rank 2 effect (equal to the Penetrating rank)."
+        "cost": "Flat +1 point per rank",
+        "text": "Your effect overcomes Impervious Resistance to a degree; the target must make a resistance check against an effect rank equal to your Penetrating rank. So, if a rank 4 (Penetrating 2) effect hits a target with Impervious 9, the target must resist a rank 2 effect (equal to the Penetrating rank). If the effect were rank 6, the target would have to resist the full effect anyway, since its rank is greater than half the Impervious rank. You cannot have a Penetrating rank greater than your effect rank."
       },
       {
         "name": "Precise",
-        "cost": "Flat 1 point",
-        "text": "You can use a Precise effect to perform tasks requiring delicacy and fine control, such as using Precise Damage to spot-weld or carve your initials, Precise Move Object to type or pick a lock, Precise Environment to match a particular temperature exactly, and so forth."
+        "cost": "Flat +1 point",
+        "text": "You can use a Precise effect to perform tasks requiring delicacy and fine control, such as using Precise Damage to spot-weld or carve your initials, Precise Move Object to type or pick a lock, Precise Environment to match a particular temperature exactly, and so forth. The GM has final say as to what tasks can be performed with a Precise effect and may require an ability, skill, or power check to determine the degree of precision with any given task. REACH FLAT · 1 POINT PER RANK Each time you apply this modifier to a close range effect, you extend its reach by 5 feet."
       },
       {
         "name": "Reach",
-        "cost": "Flat 1 point per rank",
-        "text": "Each time you apply this modifier to a close range effect, you extend its reach by 5 feet. This may represent a shortranged effect or one with a somewhat greater reach, like a whip, spear, or similar weapon."
+        "cost": "Flat +1 point per rank",
+        "text": "Each time you apply this modifier to a close range effect, you extend its reach by 5 feet. This may represent a short-ranged effect or one with a somewhat greater reach, like a whip, spear, or similar weapon."
       },
       {
         "name": "Reaction",
         "cost": "+1 or +3 cost per rank",
-        "text": "Each effect has a default action required to use it: standard, free, or none (for permanent effects). See Action at the start of this chapter for details. This modifier changes an effect's required action from a standard or free to a reaction, occurring automatically when a specific triggering event occurs."
+        "text": "Each effect has a default action required to use it: standard, free, or none (for permanent effects). See Action at the start of this chapter for details. This modifier changes an effect's required action from a standard or free to a reaction, occurring automatically when a specific triggering event occurs. This is similar to the Triggered modifier (later in this section) but reaction effects do not need to be \"set,\" originate from their user, and can function repeatedly, so long as their triggering requirement is met."
       },
       {
         "name": "Reversible",
-        "cost": "Flat 1 point",
-        "text": "You can remove conditions caused by a Reversible effect at will as a free action, so long as the subject is within the effect's range. Examples include removing the damage conditions caused by a Damage effect, repairing damage done by Weaken Toughness, or removing an Affliction instantly. Normally, you have no control over the results of such effects."
+        "cost": "Flat +1 point",
+        "text": "You can remove conditions caused by a Reversible effect at will as a free action, so long as the subject is within the effect's range. Examples include removing the damage conditions caused by a Damage effect, repairing damage done by Weaken Toughness, or removing an Affliction instantly. Normally, you have no control over the results of such effects. RICOCHET FLAT · 1 POINT PER RANK You can ricochet or bounce an attack effect with this modifier off of a solid surface to change its direction. This allows you to attack around corners, overcome cover and possibly make a surprise attack against an opponent."
       },
       {
         "name": "Ricochet",
-        "cost": "Flat 1 point per rank",
-        "text": "You can ricochet or bounce an attack effect with this modifier off of a solid surface to change its direction. This allows you to attack around corners, overcome cover and possibly make a surprise attack against an opponent. It does not allow you to affect multiple targets. The \"bounce\" has no effect apart from changing the attack's direction."
+        "cost": "Flat +1 point per rank",
+        "text": "You can ricochet or bounce an attack effect with this modifier off of a solid surface to change its direction. This allows you to attack around corners, overcome cover and possibly make a surprise attack against an opponent. It does not allow you to affect multiple targets. The \"bounce\" has no effect apart from changing the attack's direction. You must be able to define a clear path for your attack, which must follow a straight line between each ricochet. Each rank in Ricochet allows you to bounce the attack once before it hits. Ricochet may grant a bonus to hit due to surprise, at the GM's discretion."
       },
       {
         "name": "Secondary Effect",
         "cost": "+1 cost per rank",
-        "text": "An instant duration effect with this modifier affects the target once immediately (when the effect is used) and then once again on the following round, at the end of the attacker's turn. The target gets the normal resistance check against the secondary effect."
+        "text": "An instant duration effect with this modifier affects the target once immediately (when the effect is used) and then once again on the following round, at the end of the attacker's turn. The target gets the normal resistance check against the secondary effect. Secondary Effects don't stack, so if you attack a target with your Secondary Effect on the round after a successful hit, it doesn't affect the target twice; it simply delays the second effect for another round. You can attack the target with a different effect, however."
       },
       {
         "name": "Selective",
@@ -3115,144 +3270,144 @@ window.SAMPLES = {
       {
         "name": "Sleep",
         "cost": "+0 cost per rank",
-        "text": "When this modifier is applied to an effect that causes the incapacitated condition, the effect leaves them asleep whenever it would normally render them incapacitated. See the description of asleep under Conditions."
+        "text": "When this modifier is applied to an effect that causes the incapacitated condition, the effect leaves them asleep whenever it would normally render them incapacitated. See the description of asleep under Conditions. SPLIT FLAT · 1 POINT PER RANK With this modifier, a resistible effect that works on one target can split between two. The attacker chooses how many ranks to apply to each target up to the effect's total rank. So a rank 10 effect could be split 5/5, 4/6, 2/8, or any other total adding up to 10. If an attack check is required, the attacker makes one, comparing the results against each target."
       },
       {
         "name": "Split",
-        "cost": "Flat 1 point per rank",
-        "text": "With this modifier, a resistible effect that works on one target can split between two. The attacker chooses how many ranks to apply to each target up to the effect's total rank. So a rank 10 effect could be split 5/5, 4/6, 2/8, or any other total adding up to 10. If an attack check is required, the attacker makes one, comparing the results against each target. The effect works on each target at its reduced rank."
+        "cost": "Flat +1 point per rank",
+        "text": "With this modifier, a resistible effect that works on one target can split between two. The attacker chooses how many ranks to apply to each target up to the effect's total rank. So a rank 10 effect could be split 5/5, 4/6, 2/8, or any other total adding up to 10. If an attack check is required, the attacker makes one, comparing the results against each target. The effect works on each target at its reduced rank. Each additional rank of this modifier allows the power to split an additional time, so rank 2 allows an effect to split among three targets, then four, and so forth."
       },
       {
         "name": "Subtle",
-        "cost": "Flat 1-2 points",
+        "cost": "Flat +1 to +2 points",
         "text": "Subtle effects are not as noticeable. A subtle effect may be used to catch a target unaware and may in some cases qualify for a surprise attack. Rank 1 makes an effect difficult to notice; a DC 20 Perception check is required, or the effect is noticeable only to certain exotic senses (at the GM's discretion). Rank 2 makes the effect completely undetectable."
       },
       {
         "name": "Sustained",
         "cost": "+0 cost per rank",
-        "text": "Appliedtoapermanentdurationeffect,thismodifiermakes it sustained duration, requiring a free action to use (rather than none, like other permanent effects). The benefit is the sustained effect can be improved using extra effort, including using it to perform power stunts. The drawback is the effect requires a free action each turn to maintain it, and being unable to do so means the effect shuts off."
+        "text": "Applied to a permanent duration effect, this modifier makes it sustained duration, requiring a free action to use (rather than none, like other permanent effects). The benefit is the sustained effect can be improved using extra effort, including using it to perform power stunts. The drawback is the effect requires a free action each turn to maintain it, and being unable to do so means the effect shuts off. Example: The Protection effect is permanent, meaning it always protects the character, but concentrating or trying harder does not make the effect more protective, nor can the character use it for power stunts."
       },
       {
         "name": "Triggered",
-        "cost": "Flat 1 point per rank",
-        "text": "You can \"set\" an instant duration effect with this modifier to activate under particular circumstances, such as in response to a particular danger, after a set amount of time, in response to a particular event, and so forth–chosen when you apply the modifier. Once chosen, the trigger cannot be changed. The circumstances must be detectable by your senses."
+        "cost": "Flat +1 point per rank",
+        "text": "You can \"set\" an instant duration effect with this modifier to activate under particular circumstances, such as in response to a particular danger, after a set amount of time, in response to a particular event, and so forth–chosen when you apply the modifier. Once chosen, the trigger cannot be changed. The circumstances must be detectable by your senses. You can acquire Senses Limited and Linked to Triggered effects, if desired. Setting the effect requires the same action as using it normally."
       },
       {
         "name": "Variable Descriptor",
-        "cost": "Flat 1-2 points",
-        "text": "You can change the descriptors of an effect with this modifier, varying them as a free action once per round. With rank 1, you can apply any of a closely related group of descriptors, such as weather, electromagnetic, temperature, and so forth. With rank 2, you can apply any of a broad group, such as any mental, magical, or technological descriptor."
+        "cost": "Flat +1 to +2 points",
+        "text": "You can change the descriptors of an effect with this modifier, varying them as a free action once per round. With rank 1, you can apply any of a closely related group of descriptors, such as weather, electromagnetic, temperature, and so forth. With rank 2, you can apply any of a broad group, such as any mental, magical, or technological descriptor. The GM decides if a given descriptor is appropriate in conjunction with a particular effect and this modifier."
       }
     ],
     "flaws": [
       {
         "name": "Activation",
-        "cost": "Flat -1 or -2 points",
-        "text": "A power with this flaw requires an action to prepare or activate before any of its effects are usable. If the power requires a move action to activate, the flaw is -1 point. If it requires a standard action, it is -2 points. Activation taking less than a move action is not a flaw, although may qualify as a complication (see the Power Loss complication for details)."
+        "cost": "Flat −1 or −2 points",
+        "text": "A power with this flaw requires an action to prepare or activate before any of its effects are usable. If the power requires a move action to activate, the flaw is −1 point. If it requires a standard action, it is −2 points. Activation taking less than a move action is not a flaw, although may qualify as a complication (see the Power Loss complication for details). Activation has no effect other than making all of the power's effects available for use. The effects themselves still require their normal actions to use. You can use a power's effects in the same turn as you activate it, provided you have sufficient actions to do so."
       },
       {
         "name": "Check Required",
-        "cost": "Flat -1 point per rank",
-        "text": "Aneffectwiththisflawrequiresacheckofsomesort–usually askillcheck–withabasedifficultyof10,+1foreachadditional rank in Check Required. If the check fails, the effect doesn't work, although the action required to use it is expended (so attempting to activate a standard action effect takes a standard action whether the check is successful or not)."
+        "cost": "Flat −1 point per rank",
+        "text": "An effect with this flaw requires a check of some sort–usually a skill check–with a base difficulty of 10, +1 for each additional rank in Check Required. If the check fails, the effect doesn't work, although the action required to use it is expended (so attempting to activate a standard action effect takes a standard action whether the check is successful or not). If the check succeeds, the character gains the use of 1 effect rank per point the check exceeds the DC. Thus a check result of 14 allows the character to use up to 4 ranks of the effect. If a lesser rank of the effect doesn't do anything, then it's the same as failing the check."
       },
       {
         "name": "Concentration",
-        "cost": "-1 cost per rank",
-        "text": "Applied to a sustained duration effect, this modifier makes it concentration duration, requiring a standard action, rather than a free action, each turn to maintain. See Duration at the start of this chapter for details."
+        "cost": "−1 cost per rank",
+        "text": "Applied to a sustained duration effect, this modifier makes it concentration duration, requiring a standard action, rather than a free action, each turn to maintain. See Duration at the start of this chapter for details. DIMINISHED RANGE FLAT · -1 POINT PER RANK Each rank of Diminished Range reduces the effect's short, medium, and long ranges. One rank in this flaw gives the effect a short range of 10 feet x power rank, medium range of 25 feet x power rank, and long range of 50 feet x power rank. A second rank reduces the multipliers to 5 feet, 10 feet, and 25 feet, and a third rank reduces them to 2 feet, 5 feet, and 10 feet."
       },
       {
         "name": "Diminished Range",
-        "cost": "Flat -1 point per rank",
-        "text": "Each rank of Diminished Range reduces the effect's short, medium, and long ranges. One rank in this flaw gives the effect a short range of 10 feet x power rank, medium range of 25 feet x power rank, and long range of 50 feet x power rank. A second rank reduces the multipliers to 5 feet, 10 feet, and 25 feet, and a third rank reduces them to 2 feet, 5 feet, and 10 feet."
+        "cost": "Flat −1 point per rank",
+        "text": "Each rank of Diminished Range reduces the effect's short, medium, and long ranges. One rank in this flaw gives the effect a short range of 10 feet x power rank, medium range of 25 feet x power rank, and long range of 50 feet x power rank. A second rank reduces the multipliers to 5 feet, 10 feet, and 25 feet, and a third rank reduces them to 2 feet, 5 feet, and 10 feet. Three ranks is the maximum a character can have in this flaw."
       },
       {
         "name": "Distracting",
-        "cost": "-1 cost per rank",
+        "cost": "−1 cost per rank",
         "text": "Using a Distracting effect requires more concentration than usual, causing you become vulnerable when you use the effect, until the start of your next turn."
       },
       {
         "name": "Fades",
-        "cost": "-1 cost per rank",
-        "text": "Each time you use an effect with this flaw, it loses 1 rank of effectiveness. For effects with a duration longer than instant, each round is considered \"one use.\" Once the effect reaches 0 ranks, it stops working. A faded effect can"
+        "cost": "−1 cost per rank",
+        "text": "Each time you use an effect with this flaw, it loses 1 rank of effectiveness. For effects with a duration longer than instant, each round is considered \"one use.\" Once the effect reaches 0 ranks, it stops working. A faded effect can be \"recovered\" in some fashion, such as recharging, rest, repair, reloading, and so forth. The GM decides when and how a faded effect recovers, but it should generally occur outside of combat and take at least an hour's time. The GM may allow a hero to recover a faded effect immediately and completely by spending a hero point."
       },
       {
         "name": "Feedback",
-        "cost": "-1 cost per rank",
-        "text": "You suffer damage when a manifestation of your effect is damaged. This flaw only applies to effects with physical (or apparently physical) manifestations, such as Create, Illusion, or Summon, for example. If your power's manifestation is damaged, make a resistance check against the attack's damage rank, using your effect's rank as the resistance check bonus."
+        "cost": "−1 cost per rank",
+        "text": "You suffer damage when a manifestation of your effect is damaged. This flaw only applies to effects with physical (or apparently physical) manifestations, such as Create, Illusion, or Summon, for example. If your power's manifestation is damaged, make a resistance check against the attack's damage rank, using your effect's rank as the resistance check bonus. For example, if a manifestation of a rank 10 effect is attacked for damage 12, you must make a resistance check against damage 12 with a +10 bonus (the effect's rank) in place of your normal Toughness."
       },
       {
         "name": "Grab-Based",
-        "cost": "-1 cost per rank",
-        "text": "An attack effect with this flaw requires you to successfully grab a target before using the effect (see Grab, page 248). This generally applies to an effect that is close range, since you have to be in close combat to grab anyway. If the effect's default range is not close, apply the Close modifier as well. If you do not succeed on the grab, you cannot use the effect."
+        "cost": "−1 cost per rank",
+        "text": "An attack effect with this flaw requires you to successfully grab a target before using the effect (see Grab, page 248). This generally applies to an effect that is close range, since you have to be in close combat to grab anyway. If the effect's default range is not close, apply the Close modifier as well. If you do not succeed on the grab, you cannot use the effect. If your grab attempt succeeds, the effect occurs automatically as a reaction. Example: Lamprey has a draining touch that is a Grab-Based Weaken Strength effect. So the monstrous villain has to take a standard action and make a grab first in order to use it."
       },
       {
         "name": "Inaccurate",
-        "cost": "Flat -1 point per rank",
-        "text": "An effect with this flaw is hard to control or wildly inaccurate. Each rank gives you a -2 penalty to attack checks with the effect."
+        "cost": "Flat −1 point per rank",
+        "text": "An effect with this flaw is hard to control or wildly inaccurate. Each rank gives you a −2 penalty to attack checks with the effect."
       },
       {
         "name": "Increased Action",
-        "cost": "-1 to -3 cost per rank",
-        "text": "Using an effect requires one of the following types of actions: standard, move, free, or reaction. Each increase in the required action from that effect's base action type (free to move, for example) is a -1 cost per rank modifier."
+        "cost": "−1 to −3 cost per rank",
+        "text": "Using an effect requires one of the following types of actions: standard, move, free, or reaction. Each increase in the required action from that effect's base action type (free to move, for example) is a −1 cost per rank modifier."
       },
       {
         "name": "Limited",
-        "cost": "-1 cost per rank",
-        "text": "An effect with this flaw is not effective all the time. Limited powers generally break down into two types: those usable only in certain situations and those usable only on certain things. For example Only While Singing Loudly, Only While Flying, Only on Men (or Women), Only Against Fire, Not Usable on Yellow Things, and so forth."
+        "cost": "−1 cost per rank",
+        "text": "An effect with this flaw is not effective all the time. Limited powers generally break down into two types: those usable only in certain situations and those usable only on certain things. For example Only While Singing Loudly, Only While Flying, Only on Men (or Women), Only Against Fire, Not Usable on Yellow Things, and so forth. As a general rule, the effect must lose about half its usefulness to qualify for this modifier. Anything less limiting is better handled as an occasional complication. Partially limited: If your effect is only somewhat effective in particular circumstances, apply the flaw to only some of its ranks."
       },
       {
         "name": "Noticeable",
-        "cost": "Flat -1 point",
+        "cost": "Flat −1 point",
         "text": "A continuous or permanent effect with this modifier is noticeable in some sort of way (see Noticing Power Effects at the start of the chapter). Choose a noticeable display for the effect. For example Noticeable Protection may take the form of armored plates or a tough, leathery-looking hide, making it clear the character is tougher than normal."
       },
       {
         "name": "Permanent",
-        "cost": "-1 cost per rank",
-        "text": "A continuous effect with this flaw becomes permanent in duration. It cannot be turned off, it is always on by default. If some outside force–usually a Nullify effect–does turn it off, it turns back on automatically at the earliest opportunity. Additionally, you cannot improve a permanent effect using extra effort."
+        "cost": "−1 cost per rank",
+        "text": "A continuous effect with this flaw becomes permanent in duration. It cannot be turned off, it is always on by default. If some outside force–usually a Nullify effect–does turn it off, it turns back on automatically at the earliest opportunity. Additionally, you cannot improve a permanent effect using extra effort. Permanent effects may be inconvenient at times (including things like being permanently incorporeal or 30 feet tall); this is included in the value of the flaw. QUIRK FLAT · -1 POINT PER RANK A Quirk is some minor nuisance attached to an effect, essentially the reverse of a Feature (see Feature under Extras)."
       },
       {
         "name": "Quirk",
-        "cost": "Flat -1 point per rank",
-        "text": "A Quirk is some minor nuisance attached to an effect, essentially the reverse of a Feature (see Feature under Extras). A Quirk is generally worth, at most, 2-3 power points, and many are simply 1-point flaws. As with Features, the GM should ensure a Quirk is truly a flaw (albeit a minor one) and not simply part of the power's descriptors."
+        "cost": "Flat −1 point per rank",
+        "text": "A Quirk is some minor nuisance attached to an effect, essentially the reverse of a Feature (see Feature under Extras). A Quirk is generally worth, at most, 2−3 power points, and many are simply 1-point flaws. As with Features, the GM should ensure a Quirk is truly a flaw (albeit a minor one) and not simply part of the power's descriptors. For example, the fact that an attack with a \"sonic\" descriptor likely will not travel through a vacuum is not a Quirk, simply part of the \"sonic\" descriptor (especially since the attack may be enhanced by a medium such as water)."
       },
       {
         "name": "Reduced Range",
-        "cost": "-1 or -2 cost per rank",
-        "text": "An effect has a range of close, ranged, or perception. Decreasing an effect's range by one step (from ranged to close, for example) is worth 1 point per rank. Some effects have their range determined by rank. To change the effect's range, increase or decrease its rank; this flaw does not apply. Effects that are close range by default cannot further decrease their range."
+        "cost": "−1 or −2 cost per rank",
+        "text": "An effect has a range of close, ranged, or perception. Decreasing an effect's range by one step (from ranged to close, for example) is worth 1 point per rank. Some effects have their range determined by rank. To change the effect's range, increase or decrease its rank; this flaw does not apply. Effects that are close range by default cannot further decrease their range. REMOVABLE FLAT · -1 OR -2 POINTS PER 5 POINTS Removable applies to the power as a whole and not individual effects, although it may apply to a power with only one effect."
       },
       {
         "name": "Removable",
-        "cost": "Flat -1 or -2 points per 5 points",
-        "text": "Removable applies to the power as a whole and not individual effects, although it may apply to a power with only one effect. The flaw is worth -1 point (-2 points for Easily Removable) per 5 total power points of the power's final cost, rounded up, after applying extras and flaws to its effects."
+        "cost": "Flat −1 or −2 points per 5 points",
+        "text": "Removable applies to the power as a whole and not individual effects, although it may apply to a power with only one effect. The flaw is worth −1 point (−2 points for Easily Removable) per 5 total power points of the power's final cost, rounded up, after applying extras and flaws to its effects. A removable power may only be removed when you are both stunned and defenseless, essentially unable to resist, and cannot be removed during action time."
       },
       {
         "name": "Resistible",
-        "cost": "-1 cost per rank",
-        "text": "When applied to an effect that doesn't normally allow a resistance check, this flaw gives it one. Choose the defense when the flaw is applied. Since effects that work on others allow a resistance check by definition, this nearly always applies to personal effects that allow someone interacting with them to circumvent the effect with a successful check."
+        "cost": "−1 cost per rank",
+        "text": "When applied to an effect that doesn't normally allow a resistance check, this flaw gives it one. Choose the defense when the flaw is applied. Since effects that work on others allow a resistance check by definition, this nearly always applies to personal effects that allow someone interacting with them to circumvent the effect with a successful check. For example, an Enhanced Parry defense effect might reflect a low-level reading of a target's mind to anticipate and avoid attacks. It allows a Will resistance check to overcome the effect, denying you the defense bonus against that opponent (and applying this flaw to the effect)."
       },
       {
         "name": "Sense-Dependent",
-        "cost": "-1 cost per rank",
-        "text": "The target of a Sense-Dependent effect must be able to perceive the effect for it to work. The target gets a Dodge resistance check. Success means the target has managed to avert his eyes, cover his ears, etc. and the effect doesn't work. Otherwise the effect works normally and the target makes the usual resistance check against it, if any."
+        "cost": "−1 cost per rank",
+        "text": "The target of a Sense-Dependent effect must be able to perceive the effect for it to work. The target gets a Dodge resistance check. Success means the target has managed to avert his eyes, cover his ears, etc. and the effect doesn't work. Otherwise the effect works normally and the target makes the usual resistance check against it, if any. Opponents aware of a Sense-Dependent effect can also deliberately block the targeted sense: looking away, covering or blocking their ears, etc. This provides a +10 bonus to resistance checks against the effect, but gives others partial concealment from that sense."
       },
       {
         "name": "Side Effect",
-        "cost": "-1 or -2 cost per rank",
-        "text": "Failing to successfully use an effect with this flaw causes some problematic effect. Failure includes missing an attack check, or the target successfully resisting the effect. If the side effect always occurs when you use the effect, whether you succeed or fail, it is worth -2 cost per rank. The exact nature of the side effect is for you and the Gamemaster to determine."
+        "cost": "−1 or −2 cost per rank",
+        "text": "Failing to successfully use an effect with this flaw causes some problematic effect. Failure includes missing an attack check, or the target successfully resisting the effect. If the side effect always occurs when you use the effect, whether you succeed or fail, it is worth −2 cost per rank. The exact nature of the side effect is for you and the Gamemaster to determine. As a general guideline, it should be an effect about the same in value as the effect with this flaw. So an effect with a cost of 20 points should have a 20-point side effect."
       },
       {
         "name": "Tiring",
-        "cost": "-1 cost per rank",
-        "text": "An effect with this flaw causes you to suffer a level of fatigue when you use it. You recover from this fatigue normally, and can use hero points to overcome it by spending the hero point at the start of the round following the"
+        "cost": "−1 cost per rank",
+        "text": "An effect with this flaw causes you to suffer a level of fatigue when you use it. You recover from this fatigue normally, and can use hero points to overcome it by spending the hero point at the start of the round following the use of a tiring effect. In essence, the power requires extra effort in order to use it (see Extra Effort, page 19). This makes Tiring a useful flaw for creating an effect you can only use with extra effort. Tiring is often applied to just some ranks of an effect to represent a higher level of the effect, usable only through extra effort."
       },
       {
         "name": "Uncontrolled",
-        "cost": "-1 cost per rank",
+        "cost": "−1 cost per rank",
         "text": "You have no control over an effect with this flaw. Instead, the Gamemaster decides when and how it works (essentially making it a plot device). This flaw is best suited for mysterious powers out of the characters' direct control or effects the GM feels more comfortable having under direct, rather than player, control."
       },
       {
         "name": "Unreliable",
-        "cost": "-1 cost per rank",
-        "text": "An Unreliable effect doesn't work all the time. Roll a die each round before you use or maintain the effect. On a 10 or less, it doesn't work this round, but you've still used the action the effect requires. You can roll again on the following round to see if it works, although you must take the normal action needed to activate the effect again."
+        "cost": "−1 cost per rank",
+        "text": "An Unreliable effect doesn't work all the time. Roll a die each round before you use or maintain the effect. On a 10 or less, it doesn't work this round, but you've still used the action the effect requires. You can roll again on the following round to see if it works, although you must take the normal action needed to activate the effect again. Spending a hero point on your reliability roll allows you to succeed automatically (since the roll is then at least an 11)."
       }
     ],
     "intro": "Modifiers change how an effect works, making it more effective (an extra) or less effective (a flaw). Modifiers have ranks, just like other traits. Extras increase a power's cost while flaws decrease it. Some modifiers increase an effect's cost per rank, others apply an unchanging cost to the power's total; these are called flat modifiers. For more information see Modifiers, on page 187. The final cost of a power is determined by base effect costs, modified by extras and flaws, multiplied by the power's rank, with flat modifiers applied to the total cost. Power Cost = ((base effect costs + extras flaws) x rank) + flat modifiers"

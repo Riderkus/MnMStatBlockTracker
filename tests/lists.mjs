@@ -58,7 +58,7 @@ log('PP totals:', JSON.stringify(await pp()));   // skills ceil(9/2)=5, adv 3, p
 log('list meta:', await p.textContent('.block-item .meta'));
 
 // remove a row
-await p.click('#advantages .list-row:nth-child(1) .icon'); await p.waitForTimeout(300);
+await p.click('#advantages .list-row:nth-child(1) .icon[aria-label="Remove"]'); await p.click('#ask-buttons .btn:text-is("Remove")'); await p.waitForTimeout(300);   // a filled row asks first
 log('removed Evasion:', JSON.stringify((await stored('advantages')).map((a) => a.name)) + ' | adv PP ' + (await pp()).adv);
 
 // reload
@@ -68,7 +68,7 @@ log('after reload rows:', `skills ${await p.locator('#skills .list-row').count()
 // old free-text save migrates
 const old = { version: 1, blocks: [{ id: 'o', name: 'Old text', pl: 10, abilities: { AGL: 2 }, skills: 'Acrobatics 8 (+10), Perception 6 (+8), Expertise: Science 4', advantages: 'Agile Feint, Evasion 2, Improved Initiative', offense: 'Unarmed +10 (Close, Damage 2), Blast +8 (Ranged, Damage 8)', complications: 'Motivation: Justice. Secret identity', powers: [{ name: 'Flight 6', desc: 'x', cost: 12 }], pp: { skills: 20, advantages: 4, other: 1 } }] };
 await p.evaluate((d) => { const f = new File([JSON.stringify(d)], 'o.json', { type: 'application/json' }); const dt = new DataTransfer(); dt.items.add(f); const i = document.getElementById('file-import'); i.files = dt.files; i.dispatchEvent(new Event('change', { bubbles: true })); }, old);
-p.once('dialog', (d) => d.accept()); await p.waitForTimeout(500); await p.click('.block-item');
+await p.click('#ask-buttons .btn:text-is("Replace")'); await p.waitForTimeout(500); await p.click('.block-item');   // replace the current blocks
 log('migrated skills:', JSON.stringify(await stored('skills')));
 log('migrated advantages:', JSON.stringify(await stored('advantages')));
 log('migrated offense:', JSON.stringify(await stored('offense')));

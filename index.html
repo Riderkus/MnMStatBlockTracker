@@ -80,14 +80,15 @@
 
         <!-- LEFT COLUMN: the list of saved blocks. -->
         <aside class="sidebar" id="sidebar">
-            <!-- Search box and the sort order side by side. The options'
+            <!-- Search box on top, sort order and kind filter under it. The options'
                  values are the keys of SORTS in app.js; the choice is kept
                  in localStorage so it survives a reload. -->
             <div class="list-tools">
-                <input id="search" class="search" type="search" placeholder="Search by name…" autocomplete="off">
+                <input id="search" class="search" type="search" placeholder="Search by name…" autocomplete="off" spellcheck="false">
                 <select id="sort" class="sort" aria-label="Sort the list by">
                     <option value="name">Name</option>
                     <option value="type">Kind</option>
+                    <option value="color">Colour</option>
                     <option value="pl">Power level</option>
                     <option value="recent">Last edited</option>
                     <option value="conditions">In trouble</option>
@@ -150,6 +151,10 @@
                         <option value="block">Stat block</option>
                         <option value="minion">Minion</option>
                     </select>
+                    <!-- This block's colour: tints its name and puts a stripe on its
+                         card in the list, and colours its name in the play view.
+                         Opens the colour dialog (bottom of the page). -->
+                    <button type="button" class="color-pick none" id="btn-color" aria-label="Colour for this block: none" title="Colour for this block"></button>
                 </div>
 
                 <!-- CHARACTER SHEETS ONLY: the header of the book's hero sheet.
@@ -352,16 +357,14 @@
                     <textarea name="notes" rows="3" placeholder="Anything else…"></textarea>
                 </fieldset>
 
-                <!-- Footer: save status on the left, actions on the right.
-                     aria-live tells screen readers to announce status changes.
-                     "Back to list" only matters on phones; style.css hides it
-                     on wide screens where the list is always visible. -->
+                <!-- Footer: save status on the left, Delete on the right. (Duplicate
+                     and Back to list live in the floating bar; Delete stays down
+                     here, away from the buttons tapped all the time.)
+                     aria-live tells screen readers to announce status changes. -->
                 <div class="editor-foot">
                     <span id="save-status" class="hint" aria-live="polite"></span>
                     <div class="spacer"></div>
-                    <button type="button" class="btn" id="btn-duplicate">Duplicate</button>
                     <button type="button" class="btn danger" id="btn-delete">Delete</button>
-                    <button type="button" class="btn" id="btn-back">Back to list</button>
                 </div>
             </form>
         </section>
@@ -400,7 +403,7 @@
     <dialog id="cond-dialog" class="ref pick type-pick" aria-labelledby="cond-title">
         <div class="ref-head">
             <h2 id="cond-title">Add a condition</h2>
-            <input id="cond-search" type="search" placeholder="Filter…" autocomplete="off" aria-label="Filter the conditions">
+            <input id="cond-search" type="search" placeholder="Filter…" autocomplete="off" spellcheck="false" aria-label="Filter the conditions">
             <button type="button" class="btn small" id="cond-close">Cancel</button>
         </div>
         <div class="ref-body" id="cond-body"></div>
@@ -428,12 +431,15 @@
     <dialog id="ref-dialog" class="ref" aria-labelledby="ref-title">
         <div class="ref-head">
             <h2 id="ref-title">Rules reference</h2>
-            <input id="ref-search" type="search" placeholder="Filter…" autocomplete="off" aria-label="Filter the reference">
+            <input id="ref-search" type="search" placeholder="Filter…" autocomplete="off" spellcheck="false" aria-label="Filter the reference">
             <button type="button" class="btn small" id="ref-close">Close</button>
         </div>
         <!-- One tab per section. All lit = every section shown; tap one to show
              only it, tap it again to show all. Filled by app.js. -->
         <nav class="ref-nav" id="ref-nav" aria-label="Sections"></nav>
+        <!-- Phones only (hidden on wider screens by style.css): a thin strip
+             under the tabs with an arrow. It slides the tabs open and shut. -->
+        <button type="button" class="ref-handle" id="ref-sections" aria-controls="ref-nav" aria-expanded="false" aria-label="Show the sections"><span class="caret" aria-hidden="true">&#x25BE;</span></button>
         <div class="ref-body" id="ref-body"></div>
     </dialog>
 
@@ -445,7 +451,7 @@
     <dialog id="pick-dialog" class="ref pick" aria-labelledby="pick-title">
         <div class="ref-head">
             <h2 id="pick-title">From the book</h2>
-            <input id="pick-search" type="search" placeholder="Filter…" autocomplete="off" aria-label="Filter the list">
+            <input id="pick-search" type="search" placeholder="Filter…" autocomplete="off" spellcheck="false" aria-label="Filter the list">
             <button type="button" class="btn small" id="pick-close">Close</button>
         </div>
         <div class="ref-body" id="pick-body"></div>
@@ -455,6 +461,37 @@
          "+ NEW" CHOOSER. Asks which kind of block to make; app.js creates
          the block when one of the three buttons is pressed.
          ================================================================ -->
+    <!-- ================================================================
+         CONFIRMATION / NOTICE. One dialog for every question the app asks
+         (delete a block? replace or merge an import?) and every notice
+         (that file is not valid JSON). app.js fills the title, the text and
+         the buttons each time (see ask()).
+         ================================================================ -->
+    <dialog id="ask-dialog" class="ref type-pick ask" aria-labelledby="ask-title" aria-describedby="ask-text">
+        <div class="ref-head">
+            <h2 id="ask-title"></h2>
+        </div>
+        <div class="ask-body">
+            <p id="ask-text"></p>
+            <div class="ask-buttons" id="ask-buttons"></div>
+        </div>
+    </dialog>
+
+    <!-- The colour dialog: app.js fills #color-grid with one button per
+         colour in BLOCK_COLORS; None clears it. -->
+    <dialog id="color-dialog" class="ref type-pick ask" aria-labelledby="color-title">
+        <div class="ref-head">
+            <h2 id="color-title">Colour</h2>
+        </div>
+        <div class="ask-body">
+            <div class="color-grid" id="color-grid"></div>
+            <div class="ask-buttons">
+                <button type="button" class="btn" id="color-none">None</button>
+                <button type="button" class="btn" id="color-close">Cancel</button>
+            </div>
+        </div>
+    </dialog>
+
     <dialog id="type-dialog" class="ref pick type-pick" aria-labelledby="type-title">
         <div class="ref-head">
             <h2 id="type-title">New stat block</h2>
@@ -489,7 +526,12 @@
         <button type="button" class="btn small" id="btn-undo">Undo</button>
     </div>
 
+    <!-- With no block selected app.js adds class "ref-only": just Reference. -->
     <div class="float-bar" id="float-bar" hidden>
+        <!-- "Back to list" only matters on phones; style.css hides it on wide
+             screens, where the list is always beside the editor. -->
+        <button type="button" class="btn float-back" id="btn-back" title="Back to the list of blocks">&#x2190; List</button>
+        <button type="button" class="btn" id="btn-duplicate" title="Make a copy of this block">Duplicate</button>
         <button type="button" class="btn" id="btn-checks" title="Rules reference: checks, conditions, advantages, powers, complications">Reference</button>
         <button type="button" class="btn primary" id="btn-play" title="Switch between the editor and the play view">Play</button>
     </div>

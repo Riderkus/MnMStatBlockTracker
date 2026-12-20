@@ -31,7 +31,7 @@
 /* Shown at the top of the popup only while every tab is lit and nothing is
  * typed in the filter. One paragraph, or an array of paragraphs. */
 window.REFERENCE_INTRO = [
-    'A quick rules reference for the table. Everything here is summarised from the Mutants & Masterminds Deluxe Hero\u2019s Handbook, and the page number in brackets at the end of an entry points to where it is in that book. Tap a tab above to see just that section; tap it again to come back to this full view. The filter box searches every entry. Entries for conditions that are active on the open stat block are highlighted. The Advantages, Powers and Complications tabs list the same book entries the \u201c+ From the book\u201d buttons offer; each power effect also lists its own extras and flaws, and the Modifiers tab the general ones.',
+    'A quick rules reference for the table. Everything here is summarised from the Mutants & Masterminds Deluxe Hero\u2019s Handbook, and the page number in brackets at the end of an entry points to where it is in that book. Tap a tab above (on a phone, the arrow under them slides them away and back) to see just that section; tap it again to come back to this full view. The filter box searches every entry. Entries for conditions that are active on the open stat block are highlighted. The Advantages, Powers and Complications tabs list the same book entries the \u201c+ From the book\u201d buttons offer; each power effect also lists its own extras and flaws, and the Modifiers tab the general ones.',
 ];
 
 window.REFERENCE = [    {
@@ -217,19 +217,19 @@ window.REFERENCE = [    {
                 table: {
                     head: ['Skill', 'Ability', 'Untrained', 'Action', 'Rules'],
                     rows: [
-                        ['Acrobatics', 'AGL', 'No', 'Move or free', ''],
-                        ['Athletics', 'STR', 'Yes', 'Move', ''],
+                        ['Acrobatics', 'AGL', 'No', 'Move or free', 'Balance, tumble, stand from prone, escape a grab'],
+                        ['Athletics', 'STR', 'Yes', 'Move', 'Climb, jump, run, swim'],
                         ['Close Combat', 'FGT', 'Yes', 'Standard', 'One skill per attack'],
                         ['Deception', 'PRE', 'Yes', 'Standard (move at \u20135)', 'Interaction'],
                         ['Expertise', 'INT (varies)', 'Some fields', 'Varies', 'One skill per field'],
-                        ['Insight', 'AWE', 'Yes', 'Free', ''],
+                        ['Insight', 'AWE', 'Yes', 'Free', 'Resists influence and illusions; reads people'],
                         ['Intimidation', 'PRE', 'Yes', 'Standard (move at \u20135)', 'Interaction'],
-                        ['Investigation', 'INT', 'No', 'Longer than a round', ''],
-                        ['Perception', 'AWE', 'Yes', 'Free (retry: move)', ''],
+                        ['Investigation', 'INT', 'No', 'Longer than a round', 'The GM may roll in secret'],
+                        ['Perception', 'AWE', 'Yes', 'Free (retry: move)', '\u20131 per 10 feet; the GM usually rolls in secret'],
                         ['Persuasion', 'PRE', 'Yes', 'Standard or longer', 'Interaction'],
                         ['Ranged Combat', 'DEX', 'Yes', 'Standard', 'One skill per attack'],
                         ['Sleight of Hand', 'DEX', 'No', 'Standard', 'Manipulation'],
-                        ['Stealth', 'AGL', 'Yes', 'Move', ''],
+                        ['Stealth', 'AGL', 'Yes', 'Move', 'Speed \u20131 freely; faster is \u20135'],
                         ['Technology', 'INT', 'No', 'Standard (building takes longer)', 'Manipulation, Requires Tools'],
                         ['Treatment', 'INT', 'No', 'Standard (care takes longer)', 'Manipulation, Requires Tools'],
                         ['Vehicles', 'DEX', 'No', 'Move', 'Manipulation'],
@@ -323,9 +323,9 @@ window.REFERENCE = [    {
                 name: 'Perception',
                 text: 'Awareness. Free action, or a move action to try again. \u20131 per 10 feet of distance. Making out details needs three degrees of success. The GM usually rolls secretly. (p. 123)',
                 table: { head: ['Use', 'DC / opposed by', 'Result and notes'], rows: [
-                    ['Hear', 'DC 0 conversation, 10 soft noise. +5 through a door, +15 through a wall, +10 to wake you. Or opposed by Stealth', ''],
+                    ['Hear', 'DC 0 conversation, 10 soft noise. +5 through a door, +15 through a wall, +10 to wake you. Or opposed by Stealth', 'Following a conversation word for word needs three degrees of success.'],
                     ['See', 'DC 0 plain sight, 5 to 10 or more subtle. Or opposed by Stealth', 'Also used to spot a disguise or a concealed item.'],
-                    ['Other senses', 'DC 0 obvious, 10 less obvious, 20 or more hidden', ''],
+                    ['Other senses', 'DC 0 obvious, 10 less obvious, 20 or more hidden', 'Smell, taste, touch and unusual senses work the same way.'],
                     ['Make out details', 'Three degrees of success', 'Follow a conversation, read fine print.'],
                 ] },
             },

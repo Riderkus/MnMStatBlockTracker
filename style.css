@@ -47,6 +47,18 @@
     --highlight-text: #142448;
     --danger: #d9361b;        /* logo red: the Delete button */
 
+    /* Block colours: the palette a block's name and list stripe can take
+     * (the colour button in the editor). Dark enough to read as text on the
+     * white list card; the dark theme below has lighter shades of each. */
+    --c-red: #c53030;
+    --c-amber: #a65f00;
+    --c-green: #2f7d4f;
+    --c-teal: #0e7c80;
+    --c-blue: #2b5fd9;
+    --c-violet: #7449d1;
+    --c-pink: #c2336d;
+    --c-slate: #4a5568;
+
     --radius: 10px;           /* the sheet's panels are quite rounded */
     --gap: 12px;              /* standard spacing unit */
 
@@ -81,6 +93,14 @@
         --highlight: #f28b1e;
         --highlight-text: #0f4f8f;
         --danger: #ff6b55;
+        --c-red: #ff7a6b;
+        --c-amber: #f2b33d;
+        --c-green: #5fcf8b;
+        --c-teal: #3fcfc6;
+        --c-blue: #7fa8ff;
+        --c-violet: #b597ff;
+        --c-pink: #ff80b3;
+        --c-slate: #aab5c7;
     }
 }
 
@@ -156,7 +176,8 @@ textarea {
 }
 
 /* The Notes box at the bottom of the editor uses the sheet font too. */
-textarea[name="notes"] { font-family: var(--font-display); font-size: 1.1rem; line-height: 1.25; }
+textarea[name="notes"], textarea.play-notes { font-family: var(--font-display); font-size: 1.1rem; line-height: 1.25; }
+textarea.play-notes { margin-top: 4px; min-height: 5em; }   /* the play view's notes box: room to write even when empty */
 
 /* Placeholders should look like hints, not like values. */
 ::placeholder { color: var(--muted); font-weight: 400; opacity: 1; }
@@ -276,10 +297,11 @@ button, .chip, .stat, .block-item, .badge, .tab { -webkit-tap-highlight-color: t
 /* ---------- 6. Sidebar ---------------------------------------------------- */
 /* Search box and sort dropdown on one line above the list. The search
  * takes what is left; the dropdown is as wide as its longest option. */
-.list-tools { display: flex; gap: 6px; margin-bottom: 8px; }
-.search { flex: 1; min-width: 0; border: 2px solid var(--border); }
+/* Search on its own full-width row, the two drop-downs share the row under it. */
+.list-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.search { flex: 1 1 100%; min-width: 0; border: 2px solid var(--border); }
 .sort, .kind {
-    flex-shrink: 0; padding: 4px 6px; border: 2px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text);
+    flex: 1 1 0; min-width: 0; padding: 4px 6px; border: 2px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text);
     font-family: var(--font-display); text-transform: uppercase; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.02em; cursor: pointer;
 }
 
@@ -304,9 +326,16 @@ button, .chip, .stat, .block-item, .badge, .tab { -webkit-tap-highlight-color: t
 }
 .block-item:hover { background: var(--surface-2); }
 
-/* The currently open block: orange border plus a thick bar on the left,
- * drawn with an inset box-shadow so it doesn't change the element's size. */
-.block-item.active { border-color: var(--highlight); box-shadow: inset 4px 0 0 var(--highlight); }
+/* The currently open block: an orange border with an orange ring just
+ * outside it (box-shadow, so it doesn't change the element's size). */
+.block-item.active { border-color: var(--highlight); box-shadow: 0 0 0 1px var(--highlight); }
+
+/* A block with a colour (picked in the editor): a stripe of it down the
+ * left edge and the name written in it. --block-color is set on the card by
+ * app.js; the stripe is an inset shadow, so the card keeps its size. */
+.block-item.has-color { padding-left: 16px; box-shadow: inset 6px 0 0 var(--block-color); }
+.block-item.has-color.active { box-shadow: inset 6px 0 0 var(--block-color), 0 0 0 1px var(--highlight); }
+.block-item.has-color .name { color: var(--block-color); }
 
 /* The first row: name on the left, "PL 10" on the right. */
 .block-item > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
@@ -391,7 +420,7 @@ button, .chip, .stat, .block-item, .badge, .tab { -webkit-tap-highlight-color: t
 .portrait-x[hidden] { display: none; }
 
 /* The enlarged portrait. */
-dialog.lightbox { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100vh; cursor: zoom-out; }
+dialog.lightbox { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100vh; max-height: 100dvh; cursor: zoom-out; }
 dialog.lightbox::backdrop { background: rgba(8, 20, 48, 0.85); }
 dialog.lightbox img { display: block; width: min(90vw, 90vh, 640px); height: auto; border-radius: 14px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5); }
 .name-input { font-size: 1.8rem; flex: 1; }
@@ -400,6 +429,27 @@ dialog.lightbox img { display: block; width: min(90vw, 90vh, 640px); height: aut
 /* Phones in portrait: the name gets a whole line to itself (flex-basis
  * 100% forces the wrap), with PL on the left and Checks pushed to the right
  * on the line below. */
+/* The colour button in the editor's head row: a small dot of the block's
+ * colour, a faint dashed ring while it has none. */
+.color-pick {
+    /* A full-size (34px) tap target, but only a small dot drawn in it. */
+    width: 34px; height: 34px; flex-shrink: 0; padding: 0; border-radius: 50%; cursor: pointer;
+    border: 0; background: transparent; display: grid; place-items: center;
+}
+.color-pick::before {
+    content: ''; width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box;
+    background: var(--block-color, transparent);
+}
+.color-pick.none::before { border: 1.5px dashed var(--border-soft); background: transparent; }
+/* A faint ring around the dot only on hover / keyboard focus. */
+.color-pick:hover, .color-pick:focus-visible { box-shadow: inset 0 0 0 1px var(--border-soft); }
+/* The colour dialog: one round button per colour, and None. */
+.color-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.color-grid .swatch {
+    width: 40px; height: 40px; padding: 0; border-radius: 50%; cursor: pointer;
+    border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--border-soft); background: var(--block-color);
+}
+.color-grid .swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--text); }   /* the current colour */
 @media (max-width: 600px) {
     .name-input { flex: 1 1 calc(100% - 110px); }   /* the name shares its line with the portrait only */
     /* PL and the kind share the second line (the dropdown fills it). */
@@ -417,6 +467,12 @@ dialog.lightbox img { display: block; width: min(90vw, 90vh, 640px); height: aut
     display: flex; gap: 8px;
 }
 .float-bar[hidden] { display: none; }
+/* No block selected: only the Reference button. */
+.float-bar.ref-only > :not(#btn-checks) { display: none; }
+/* On phones the bar spans the screen; let taps on its empty middle reach
+ * whatever is underneath (e.g. the list), only the buttons catch them. */
+.float-bar { pointer-events: none; }
+.float-bar > * { pointer-events: auto; }
 
 /* The undo bar sits just above the floating bar, in the top bar's colours. */
 .undo-bar {
@@ -433,7 +489,20 @@ dialog.lightbox img { display: block; width: min(90vw, 90vh, 640px); height: aut
 #btn-save.dirty::after { content: ''; position: absolute; top: -5px; right: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--highlight); border: 2px solid var(--accent); }
 /* The same rectangles as every other button, lifted by a shadow. */
 .float-bar .btn { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); padding: 8px 18px; }
-.layout.editing { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+.float-bar .btn { white-space: nowrap; flex-shrink: 0; }
+/* Phones: the bar runs the width of the screen, "List" on the left and the
+ * other three on the right, slimmer so all four fit on one line. (After the
+ * rule above, so this padding wins.) */
+@media (max-width: 819px) {
+    .float-bar { left: 16px; justify-content: flex-end; gap: 6px; }
+    .float-bar .float-back { margin-right: auto; }
+    .float-bar .btn { padding: 8px 10px; }
+}
+@media (max-width: 380px) {
+    .float-bar .btn { padding: 7px 8px; font-size: 1rem; }
+}
+/* Room under the last row / list card so the floating bar never hides it. */
+.layout { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .pl-label input { width: 64px; text-align: center; }
 
 /* Each section of the form: a rounded navy-bordered panel like on the sheet.
@@ -512,6 +581,9 @@ legend { font-size: 1.25rem; font-weight: 700; padding: 0 6px; color: var(--mute
 /* min-width: 0 lets the panel be narrower than the tab row inside it (which
  * scrolls sideways instead), as a grid item would otherwise grow to fit it. */
 .play { min-width: 0; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: var(--gap); }
+/* A block with a colour: the same stripe down the left edge as its list card,
+ * a little wider for the bigger panel (an inset shadow, so nothing moves). */
+.play.has-color { box-shadow: inset 8px 0 0 var(--block-color); padding-left: calc(var(--gap) + 8px); }
 .play[hidden] { display: none; }
 
 .play-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--gap); flex-wrap: wrap; margin-bottom: var(--gap); }
@@ -650,6 +722,13 @@ fieldset[hidden] { display: none; }
 .type-pick .ref-head { justify-content: space-between; }
 .type-pick .ref-body { padding: 8px 12px 12px; }
 .type-pick .pick-desc { white-space: normal; }
+
+/* The confirmation / notice dialog (ask() in app.js): a small box in the
+ * app's style, the question under the navy header, the buttons bottom right. */
+dialog.ref.ask { width: min(440px, calc(100vw - 32px)); height: fit-content; }
+.ask-body { padding: 14px 16px 16px; }
+.ask-body p { margin: 0 0 16px; line-height: 1.45; white-space: pre-line; }   /* pre-line: \n starts a new line */
+.ask-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 
 /* Power points section. Summary row on top (total, spent, left), then a
  * two-column grid of categories that drops to one column on narrow phones. */
@@ -855,6 +934,7 @@ fieldset[hidden] { display: none; }
 dialog.ref {
     width: min(760px, calc(100vw - 32px));
     max-height: min(90vh, 100vh - 32px);
+    max-height: min(90dvh, 100dvh - 32px);
     padding: 0;
     border: 2px solid var(--border);
     border-radius: var(--radius);
@@ -888,6 +968,32 @@ dialog.ref::backdrop { background: rgba(8, 20, 48, 0.65); }
     .ref-head { flex-wrap: wrap; }
     .ref-head h2 { flex: 1; }
     .ref-head input { order: 3; flex: 1 1 100%; }
+}
+
+/* The sections strip: phones only. A thin full-width bar under the tabs with
+ * an arrow; the arrow turns when the tabs are open, and turns orange while a
+ * single section is picked. */
+.ref-handle { display: none; }
+@media (max-width: 600px) {
+    .ref-handle {
+        display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        width: 100%; height: 26px; padding: 0; border: 0; border-bottom: 1px solid var(--border-soft);
+        background: var(--surface-2); color: var(--muted); cursor: pointer; touch-action: manipulation;
+    }
+    .ref-handle .caret { display: inline-block; font-size: 1.5rem; line-height: 1; transition: transform 0.25s ease; }
+    dialog.ref.nav-open .ref-handle .caret { transform: rotate(180deg); }
+    .ref-handle.active { color: var(--highlight); background: color-mix(in srgb, var(--highlight) 14%, var(--surface-2)); }   /* a section is picked */
+
+    /* The tabs slide open and shut: their height, padding and opacity are
+     * animated between nothing and enough room for every tab. */
+    dialog.ref .ref-nav {   /* "dialog.ref" outranks the general .ref-nav rule further down */
+        max-height: 0; padding-top: 0; padding-bottom: 0; border-bottom-width: 0; opacity: 0; overflow: hidden;
+        transition: max-height 0.28s ease, padding 0.28s ease, opacity 0.2s ease, border-bottom-width 0.28s ease;
+    }
+    dialog.ref.nav-open .ref-nav { max-height: 320px; padding-top: 8px; padding-bottom: 8px; border-bottom-width: 1px; opacity: 1; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+    dialog.ref .ref-nav, .ref-handle .caret { transition: none; }
 }
 
 /* Section tabs: small chips that wrap onto as many lines as they need, so
@@ -936,7 +1042,7 @@ dialog.ref::backdrop { background: rgba(8, 20, 48, 0.65); }
 .ref-entry p:last-child { margin-bottom: 0; }
 .ref-entry table { border-collapse: collapse; width: 100%; font-size: 0.95rem; margin-top: 4px; }
 .ref-entry td { padding: 2px 8px 2px 0; vertical-align: top; }
-.ref-entry td:first-child { width: 1%; font-family: var(--font-display); text-transform: uppercase; font-weight: 700; white-space: nowrap; }   /* 1% = as narrow as its content */
+.ref-entry td:first-child { width: 1%; min-width: 7em; font-family: var(--font-display); text-transform: uppercase; font-weight: 700; }   /* labels wrap only past 7em ("2 or more degrees of failure") */   /* 1% = as narrow as its content */
 
 /* Multi-column tables with a header row (entry.table in reference.js).
  * The wrapper scrolls sideways so a wide table never widens the popup. */
@@ -958,18 +1064,32 @@ dialog.ref::backdrop { background: rgba(8, 20, 48, 0.65); }
 .ref-entry table.wide td:nth-child(2) { color: var(--value); font-weight: 600; }   /* the DC / opposed-by (or cost) column in sheet blue */
 /* An effect's Extras / Flaws tables: a small title over each. */
 .ref-entry h5 { margin: 10px 0 2px; font-family: var(--font-display); text-transform: uppercase; font-size: 0.95rem; letter-spacing: 0.04em; color: var(--muted); }
-.ref-entry table.wide td:nth-child(2) { white-space: nowrap; }
+/* The second column wraps: DC lists ("DC 0 ladder, 5 knotted rope, ...") and
+ * costs can run long. Each kind gets a width that keeps it readable. */
+.ref-entry table.wide td:nth-child(2) { white-space: normal; }
+.ref-entry table.dcs td:nth-child(2) { width: 15em; min-width: 9em; }
+/* In the extras / flaws / options tables the cost or rank can be long ("Flat
+ * +1 point per rank of Dimensional"): it wraps inside a fixed width instead
+ * of stretching the table past the popup. */
+.ref-entry table.mods td:nth-child(2) { white-space: normal; width: 8.5em; min-width: 7em; }
+.ref-entry table.mods td:first-child { width: 9em; }
 /* Phones: a modifier table (name, cost, text) stacks each row into a small
  * card, name and cost on one line and the text under them, instead of a
  * three-column table that leaves the text a few words wide. */
 @media (max-width: 600px) {
-    .ref-entry table.mods, .ref-entry table.mods tbody, .ref-entry table.mods tr { display: block; min-width: 0; }
-    .ref-entry table.mods thead { display: none; }
-    .ref-entry table.mods tr { padding: 6px 0; border-bottom: 1px solid var(--border-soft); }
-    .ref-entry table.mods tr:last-child { border-bottom: 0; }
-    .ref-entry table.mods td { display: inline; border: 0; padding: 0; width: auto; min-width: 0; white-space: normal; }
-    .ref-entry table.mods td:nth-child(2) { margin-left: 8px; }
-    .ref-entry table.mods td:nth-child(3) { display: block; margin-top: 2px; font-family: var(--font-body); font-weight: 400; color: var(--text); }
+    .ref-entry table.wide { min-width: 0; }   /* the 480px floor made every wide table scroll sideways */
+    .ref-entry table.wide td:first-child { min-width: 0; }                  /* the skill overview's five columns share 330px */
+    .ref-entry table.wide th { white-space: normal; }
+    .ref-entry table.wide td, .ref-entry table.wide th { padding-right: 6px; }
+    .ref-entry table.wide:not(.mods):not(.dcs) { font-size: 0.85rem; }   /* the overview: long words like MANIPULATION need the room */
+    .ref-entry :is(table.mods, table.dcs), .ref-entry :is(table.mods, table.dcs) tbody, .ref-entry :is(table.mods, table.dcs) tr { display: block; min-width: 0; }
+    .ref-entry :is(table.mods, table.dcs) thead { display: none; }
+    .ref-entry :is(table.mods, table.dcs) tr { padding: 6px 0; border-bottom: 1px solid var(--border-soft); }
+    .ref-entry :is(table.mods, table.dcs) tr:last-child { border-bottom: 0; }
+    .ref-entry :is(table.mods, table.dcs) td { display: inline; border: 0; padding: 0; width: auto; min-width: 0; white-space: normal; }
+    .ref-entry :is(table.mods, table.dcs) td:nth-child(2) { margin-left: 8px; }
+    .ref-entry :is(table.mods, table.dcs) td:nth-child(3) { display: block; margin-top: 2px; font-family: var(--font-body); font-weight: 400; color: var(--text); }
+    .ref-entry table.dcs td:nth-child(2) { display: block; margin: 2px 0 0; }   /* a DC list is too long to share the name's line */
 }
 .ref-empty { color: var(--muted); padding: 16px 0; }
 
@@ -1020,7 +1140,7 @@ dialog.ref::backdrop { background: rgba(8, 20, 48, 0.65); }
 .info-pop p + table { margin-top: 6px; }
 .info-pop table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
 .info-pop td { padding: 1px 6px 1px 0; vertical-align: top; }
-.info-pop td:first-child { width: 1%; font-family: var(--font-display); text-transform: uppercase; font-weight: 700; white-space: nowrap; }
+.info-pop td:first-child { width: 1%; min-width: 6em; font-family: var(--font-display); text-transform: uppercase; font-weight: 700; }
 .info-more {
     border: 0;
     padding: 0;
@@ -1045,9 +1165,37 @@ dialog.ref::backdrop { background: rgba(8, 20, 48, 0.65); }
 @media (max-width: 600px) {
     /* The browser's own dialog style caps max-width and max-height, so both
      * must be overridden, not just width and height. */
-    dialog.ref { width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh; border: 0; border-radius: 0; margin: 0; }
+    /* 100dvh = the height actually visible between the browser's address bar
+     * and its bottom toolbar. Plain 100vh counts the space behind those bars
+     * too, which pushed the end of the list out of sight. (100vh stays first
+     * as the fallback for browsers that do not know dvh.) */
+    dialog.ref { width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; border: 0; border-radius: 0; margin: 0; }
+    .ref-body { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }   /* room for the iPhone home bar under the last entry */
     .ref-head { padding-top: calc(10px + env(safe-area-inset-top)); }
     /* The "+ New" chooser has only three choices, so it stays a small box. */
-    dialog.type-pick { width: calc(100vw - 32px); height: fit-content; max-height: calc(100vh - 32px); border: 2px solid var(--border); border-radius: var(--radius); margin: auto; }
+    dialog.type-pick { width: calc(100vw - 32px); height: fit-content; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); border: 2px solid var(--border); border-radius: var(--radius); margin: auto; }
     dialog.type-pick .ref-head { padding-top: 10px; }
 }
+
+/* Custom dropdown list (app.js shows it instead of the browser's own list
+ * when a <select> opens). Pinned to the screen under the dropdown; the
+ * lettering is copied from the dropdown itself. */
+.dd-menu {
+    position: fixed; z-index: 60; display: flex; flex-direction: column; gap: 1px; padding: 4px;
+    overflow-y: auto; overscroll-behavior: contain; max-width: calc(100vw - 16px);
+    background: var(--surface); color: var(--text); border: 2px solid var(--border); border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.dd-item {
+    display: block; width: 100%; padding: 8px 12px; border: 0; border-radius: 5px; background: transparent;
+    font: inherit; text-transform: inherit; letter-spacing: inherit; color: inherit;
+    text-align: left; white-space: nowrap; cursor: pointer; flex-shrink: 0;
+}
+.dd-item:focus { background: var(--surface-2); outline: none; }
+@media (hover: hover) { .dd-item:hover { background: var(--surface-2); } }
+/* The current choice: an orange mark on its left edge. */
+.dd-item[aria-selected="true"] { box-shadow: inset 3px 0 0 var(--highlight); }
+.dd-item:disabled { opacity: 0.45; cursor: default; background: transparent; }
+.dd-group { padding: 6px 12px 2px; font-size: 0.8em; color: var(--muted); }
+/* Phones: taller rows, easier to hit with a finger. */
+@media (pointer: coarse) { .dd-item { padding: 11px 14px; } }

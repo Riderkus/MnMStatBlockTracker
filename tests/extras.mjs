@@ -13,7 +13,8 @@ const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } })
 const p = await ctx.newPage();
 p.on('pageerror', (e) => errors.push(e.message));
 p.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
-let dialogs = 0; p.on('dialog', (d) => { dialogs++; d.accept(); });   // the delete confirm box
+let dialogs = 0;   // how many times the app's confirmation dialog was answered
+const answer = async (pg, label) => { await pg.waitForSelector('#ask-dialog[open]'); await pg.click(`#ask-buttons .btn:text-is("${label}")`); await pg.waitForTimeout(100); };
 await p.addInitScript(() => {   // a fake file for the Save button
     window.__written = 0;
     window.showSaveFilePicker = async () => ({ name: 'heroes.json', requestPermission: async () => 'granted', createWritable: async () => ({ write: async (s) => { window.__written++; window.__last = s; }, close: async () => {} }), getFile: async () => ({ size: new TextEncoder().encode(window.__last || '').length }) });
@@ -28,7 +29,7 @@ const names = () => p.evaluate(() => [...document.querySelectorAll('.block-item 
 
 // --- undo delete
 await p.click('.block-item:has-text("Dr. Zero")');
-await p.click('#btn-delete');
+await p.click('#btn-delete'); await answer(p, 'Delete'); dialogs++;
 log('delete: confirm asked, gone, undo bar shown:', dialogs + ' | ' + (await names()) + ' | ' + !(await p.evaluate(() => document.getElementById('undo-bar').hidden)) + ' | ' + (await p.textContent('#undo-text')));
 await p.click('#btn-undo');
 log('undo: back, editor open on it:', (await names()) + ' | ' + (await p.inputValue('#f-name')));
@@ -89,7 +90,7 @@ log('tap again: closed:', !(await p.evaluate(() => document.getElementById('ligh
 log('cross hidden until hover:', (await p.evaluate(() => getComputedStyle(document.getElementById('btn-portrait-remove')).opacity)) + ' -> ' + (await (async () => { await p.hover('#portrait'); await p.waitForTimeout(250); return p.evaluate(() => getComputedStyle(document.getElementById('btn-portrait-remove')).opacity); })()));
 log('square 256:', await p.evaluate(() => new Promise((r) => { const i = new Image(); i.onload = () => r(i.width + 'x' + i.height); i.src = document.getElementById('portrait-img').src; })));
 await p.screenshot({ path: `${OUT}/portrait-editor.png`, clip: { x: 370, y: 60, width: 860, height: 140 } });
-await p.click('#btn-portrait-remove'); await p.waitForTimeout(450);
+await p.click('#btn-portrait-remove'); await answer(p, 'Remove'); await p.waitForTimeout(450);
 log('removed:', JSON.stringify(await p.evaluate(() => JSON.parse(localStorage.getItem('statblocks.v1')).blocks.find((b) => b.name === 'The Rook').portrait)) + ' / plus shown: ' + (await p.isVisible('#portrait-plus')));
 await p.setInputFiles('#file-portrait', { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') }); await p.waitForTimeout(400);
 log('empty square is small again:', await (async () => { await p.mouse.move(5, 5); return p.evaluate(() => document.getElementById('portrait').getBoundingClientRect().width); })());

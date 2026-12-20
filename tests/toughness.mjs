@@ -46,7 +46,7 @@ const r = await p.locator('fieldset:has(#defenses)').boundingBox();
 await p.screenshot({ path: `${OUT}/toughness-editor.png`, clip: { x: r.x - 4, y: r.y - 4, width: r.width + 8, height: r.height + 8 } });
 
 // removing the Protection power drops it again
-await p.click('#powers .power-row:nth-child(2) .power-remove');
+await p.click('#powers .power-row:nth-child(2) .power-remove'); await p.click('#ask-buttons .btn:text-is("Remove")');   // a filled row asks first
 log('removed "Protection 2":', await tough());
 
 // play view: Defensive Roll lost while Vulnerable; bruises still count

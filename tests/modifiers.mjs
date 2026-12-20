@@ -40,6 +40,12 @@ log('Movement entry tables:', await p.evaluate(() => [...document.querySelectorA
 log('Movement option rows:', await p.evaluate(() => [...document.querySelectorAll('#ref-entry-movement table.wide tbody tr')].slice(0, 3).map((r) => r.children[0].textContent + ' [' + r.children[1].textContent + ']').join(', ')));
 await p.evaluate(() => document.getElementById('ref-entry-movement').scrollIntoView({ block: 'start' }));
 await p.screenshot({ path: `${OUT}/options-movement.png` });
+await p.fill('#ref-search', 'transform');
+log('Transform options head / rows:', await p.evaluate(() => { const t = document.querySelector('#ref-entry-transform table.wide'); return [...t.querySelectorAll('th')].map((h) => h.textContent).join('|') + ' / ' + t.querySelectorAll('tbody tr').length; }));
+await p.evaluate(() => document.getElementById('ref-entry-transform').scrollIntoView({ block: 'start' }));
+await p.screenshot({ path: `${OUT}/options-transform.png` });
+await p.fill('#ref-search', 'affliction');
+log('Affliction tables:', await p.evaluate(() => [...document.querySelectorAll('#ref-entry-affliction h5')].map((h) => h.textContent + ' (' + [...h.nextElementSibling.querySelectorAll('tbody tr')].map((r) => r.children[0].textContent).join(', ') + ')').join(' | ')));
 await p.fill('#ref-search', 'change velocity');
 log('search finds a modifier by name:', await p.evaluate(() => [...document.querySelectorAll('#ref-body .ref-entry h4')].map((h) => h.textContent).join(', ')));
 await p.fill('#ref-search', '');
@@ -49,7 +55,7 @@ const m = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouc
 m.on('pageerror', (e) => errors.push('m: ' + e.message));
 await m.goto(`${BASE}/index.html`); await m.evaluate(() => document.fonts.ready);
 await m.click('#btn-new'); await m.click('#type-dialog [data-type="block"]'); await m.click('#btn-checks');
-await m.click('#ref-nav .tab:has-text("Powers")'); await m.fill('#ref-search', 'wall-crawling'); await m.waitForTimeout(200);
+await m.click('#ref-nav .tab:has-text("Powers")');   // the tabs are out when the popup opens await m.fill('#ref-search', 'wall-crawling'); await m.waitForTimeout(200);
 log('phone: dialog no wider than the screen:', await m.evaluate(() => document.getElementById('ref-dialog').scrollWidth <= window.innerWidth + 1));
 await m.screenshot({ path: `${OUT}/modifiers-phone.png` });
 

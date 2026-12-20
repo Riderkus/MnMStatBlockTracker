@@ -74,6 +74,10 @@
     // Short tag shown before the PL in the sidebar. The ordinary block is the
     // baseline, so it gets no tag.
     const TYPE_TAG = { sheet: 'Sheet', minion: 'Minion' };
+    // The colours a block can take (picked in the editor). The key is what is
+    // saved in block.color; the shades are --c-<key> in style.css, one set per theme.
+    const BLOCK_COLORS = { red: 'Red', amber: 'Amber', green: 'Green', teal: 'Teal', blue: 'Blue', violet: 'Violet', pink: 'Pink', slate: 'Slate' };
+    const colorVar = (key) => (BLOCK_COLORS[key] ? `var(--c-${key})` : '');
     /** Minions have no power point section, so there is nothing to overspend. */
     const tracksPP = (block) => block.type !== 'minion';
     /** Minions take no bruises: any failed resistance check gives them the worst degree (p. 245). */
@@ -465,6 +469,7 @@
         name: '',
         pl: 10,                    // Power Level
         portrait: '',              // optional picture: a small JPEG as a data: URL (see section 6b)
+        color: '',                 // optional colour for the name and list stripe: a key of BLOCK_COLORS
         heroPoints: 1,             // character sheets: hero points in hand (players start a session with 1)
         minions: { count: 1, down: 0 },   // minions: how many this block stands for, and how many of them are down
         identity: blankIdentity(), // character sheets: real name, player, height... (see blankIdentity)
@@ -600,6 +605,7 @@
                 b.type = TYPES[b.type] ? b.type : 'block';
                 b.heroPoints = clampTo(RANGES.heroPoints, b.heroPoints ?? 1);
                 b.portrait = (typeof b.portrait === 'string' && b.portrait.startsWith('data:image/')) ? b.portrait : '';
+                b.color = BLOCK_COLORS[b.color] ? b.color : '';
                 const count = clampTo(RANGES.minions, b.minions?.count ?? 1);
                 b.minions = { count, down: Math.min(count, clampTo(RANGES.bruises, b.minions?.down)) };
                 b.identity = textObject(blankIdentity(), b.identity);
@@ -706,6 +712,173 @@
         node.append(...children);
         return node;
     };
+
+    /**
+     * The app's own confirmation and notice dialog, in place of the browser's
+     * confirm() and alert(). Shows a title, some text and buttons, and
+     * resolves with the value of the button pressed, or null if the dialog
+     * is closed with Esc, a tap on the backdrop or a button whose value is
+     * null. Buttons: [{ label, value, kind: 'danger' | 'primary' | '' }];
+     * the one marked focus: true gets the keyboard focus (the safe choice,
+     * so Enter never deletes by accident).
+     *   if (await ask({ title, text, buttons: [...] }) !== 'delete') return;
+     */
+    const ask = ({ title, text, buttons }) => new Promise((resolve) => {
+        const dialog = document.getElementById('ask-dialog');
+        document.getElementById('ask-title').textContent = title;
+        document.getElementById('ask-text').textContent = text;
+        let result = null;
+        const btns = buttons.map((b) => el('button', {
+            type: 'button', class: 'btn' + (b.kind ? ' ' + b.kind : ''), text: b.label,
+            onclick: () => { result = b.value; dialog.close(); },
+        }));
+        document.getElementById('ask-buttons').replaceChildren(...btns);
+        dialog.onclick = (e) => { if (e.target === dialog) dialog.close(); };   // backdrop
+        dialog.onclose = () => resolve(result);                                  // Esc lands here too
+        dialog.showModal();
+        (btns[buttons.findIndex((b) => b.focus)] || btns[0]).focus();
+    });
+    /** A notice with a single OK button. */
+    const notice = (title, text) => ask({ title, text, buttons: [{ label: 'OK', value: true, kind: 'primary' }] });
+
+    /*
+     * Custom dropdowns. Phones draw a <select>'s list in the system's own
+     * style (a plain white sheet on Android, a wheel on iPhones), which looks
+     * out of place next to the rest of the app. So every <select> still does
+     * the real work (it holds the value, sits in the form, fires "change"),
+     * but at the moment it would open we stop the browser's own list and show
+     * our menu under it instead. The listeners sit on the whole document, so
+     * dropdowns that app.js creates later (attack rows etc.) are covered too.
+     */
+    (() => {
+        let menu = null, owner = null, viaTouch = false;
+
+        const close = (refocus = false) => {
+            if (!menu) return;
+            menu.remove();
+            owner.classList.remove('dd-open');
+            // Give the keyboard focus back to the dropdown, except after a
+            // tap: focusing a <select> on a phone could pop the system list.
+            if (refocus && !viaTouch) owner.focus({ preventScroll: true });
+            menu = owner = null;
+        };
+
+        // Choosing an option: set the real <select> and tell the app, exactly
+        // as if the browser's own list had been used.
+        const pick = (value) => {
+            const sel = owner;
+            close(true);
+            if (sel.value === value) return;
+            sel.value = value;
+            sel.dispatchEvent(new Event('input', { bubbles: true }));
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+        };
+
+        // Put the menu right under the dropdown, or above it when there is
+        // more room there, and keep it inside the screen.
+        const place = () => {
+            const r = owner.getBoundingClientRect();
+            const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+            const below = vh - r.bottom - 8, above = r.top - 8;
+            const up = below < 220 && above > below;
+            menu.style.minWidth = r.width + 'px';
+            menu.style.maxHeight = Math.max(120, Math.min(360, up ? above : below)) + 'px';
+            const w = menu.offsetWidth, h = menu.offsetHeight;
+            menu.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + 'px';
+            menu.style.top = (up ? r.top - 4 - h : r.bottom + 4) + 'px';
+        };
+
+        const open = (sel, touch) => {
+            close();
+            owner = sel; viaTouch = touch;
+            const items = [];
+            const item = (opt) => {
+                const b = el('button', {
+                    type: 'button', class: 'dd-item', role: 'option', text: opt.textContent,
+                    'aria-selected': String(opt.selected), disabled: opt.disabled,
+                    onclick: () => pick(opt.value),
+                });
+                items.push(b);
+                return b;
+            };
+            const parts = [...sel.children].flatMap((c) => c.tagName === 'OPTGROUP'
+                ? [el('div', { class: 'dd-group', text: c.label }), ...[...c.children].map(item)]
+                : [item(c)]);
+            menu = el('div', { class: 'dd-menu', role: 'listbox', 'aria-label': sel.getAttribute('aria-label') || '' }, ...parts);
+            // The list reads in the same lettering as the dropdown it belongs to.
+            const cs = getComputedStyle(sel);
+            for (const k of ['fontFamily', 'fontSize', 'fontWeight', 'textTransform', 'letterSpacing']) menu.style[k] = cs[k];
+            // Inside an open dialog the menu has to live in the dialog, or the
+            // dialog (drawn on top of everything) would cover it.
+            (sel.closest('dialog[open]') || document.body).append(menu);
+            sel.classList.add('dd-open');
+            place();
+            const current = items.find((b) => b.getAttribute('aria-selected') === 'true' && !b.disabled) || items.find((b) => !b.disabled);
+            if (current) {
+                current.focus({ preventScroll: true });
+                current.scrollIntoView({ block: 'nearest' });
+            }
+        };
+        const toggle = (sel, touch) => (owner === sel ? close(true) : open(sel, touch));
+        const selectAt = (e) => {
+            const s = e.target.closest && e.target.closest('select');
+            return s && !s.disabled ? s : null;
+        };
+
+        // Finger: decide on lift-off, so a swipe that starts on a dropdown
+        // still scrolls the page. Cancelling the touchend stops the system list.
+        let start = null;
+        document.addEventListener('touchstart', (e) => {
+            const s = selectAt(e);
+            start = s ? { s, x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+        }, { capture: true, passive: true });
+        document.addEventListener('touchend', (e) => {
+            if (!start) return;
+            const { s, x, y } = start; start = null;
+            const t = e.changedTouches[0];
+            if (!e.cancelable || Math.hypot(t.clientX - x, t.clientY - y) > 10) return;
+            e.preventDefault();
+            toggle(s, true);
+        }, { capture: true });
+        // Mouse: the browser opens its list on mousedown, so cancel that.
+        document.addEventListener('mousedown', (e) => {
+            const s = selectAt(e);
+            if (!s || e.button !== 0) return;
+            e.preventDefault();
+            s.focus({ preventScroll: true });
+            toggle(s, false);
+        }, true);
+        // A press anywhere else closes the menu.
+        document.addEventListener('pointerdown', (e) => {
+            if (menu && !menu.contains(e.target) && selectAt(e) !== owner) close();
+        }, true);
+
+        // Keyboard: Space / Enter / Alt+arrow open the menu; inside it the
+        // arrows move, Enter picks, Esc and Tab close it.
+        document.addEventListener('keydown', (e) => {
+            if (menu) {
+                const items = [...menu.querySelectorAll('.dd-item:not(:disabled)')];
+                const i = items.indexOf(document.activeElement);
+                const go = (n) => { e.preventDefault(); const b = items[Math.max(0, Math.min(items.length - 1, n))]; b.focus(); b.scrollIntoView({ block: 'nearest' }); };
+                if (e.key === 'ArrowDown') go(i + 1);
+                else if (e.key === 'ArrowUp') go(i - 1);
+                else if (e.key === 'Home') go(0);
+                else if (e.key === 'End') go(items.length - 1);
+                else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+                else if (e.key === 'Tab') close(true);
+                return;
+            }
+            const s = selectAt(e);
+            if (s && (e.key === ' ' || e.key === 'Enter' || e.key === 'F4' || (e.altKey && (e.key === 'ArrowDown' || e.key === 'ArrowUp')))) {
+                e.preventDefault();
+                open(s, false);
+            }
+        }, true);
+
+        // The menu is pinned to the screen, so when the page moves under it, close it.
+        window.addEventListener('scroll', (e) => { if (menu && e.target !== menu) close(); }, true);
+        window.addEventListener('resize', () => close());
+    })();
 
     // Grab the fixed parts of index.html once so we don't query them repeatedly.
     const layout = $('.layout');          // <main>; gets class "editing" when a block is open
@@ -956,9 +1129,13 @@
      */
     const byName = (a, b) => a.name.localeCompare(b.name) || 0;
     const TYPE_ORDER = { sheet: 0, block: 1, minion: 2 };
+    const COLOR_ORDER = Object.keys(BLOCK_COLORS);
+    const colorRank = (b) => (BLOCK_COLORS[b.color] ? COLOR_ORDER.indexOf(b.color) : COLOR_ORDER.length);
     const SORTS = {
         name: byName,                                                        // A to Z
         type: (a, b) => TYPE_ORDER[a.type] - TYPE_ORDER[b.type] || byName(a, b),   // sheets, then blocks, then minions
+        // Colour: in palette order (red, amber, ... slate), blocks without one last.
+        color: (a, b) => colorRank(a) - colorRank(b) || byName(a, b),
         pl: (a, b) => b.pl - a.pl || byName(a, b),                              // highest power level first
         recent: (a, b) => b.updated - a.updated || byName(a, b),                // most recently edited first
         // "In trouble": the most battered first: bruises plus active conditions.
@@ -995,7 +1172,9 @@
                 // top/bottom padding so it doesn't look cramped next to the others.
                 class: 'block-item'
                     + (b.id === selectedId ? ' active' : '')
-                    + (badges.childElementCount === 0 ? ' no-badges' : ''),
+                    + (badges.childElementCount === 0 ? ' no-badges' : '')
+                    + (b.color ? ' has-color' : ''),
+                style: b.color ? `--block-color: ${colorVar(b.color)}` : false,   // the stripe and the name's colour
                 onclick: () => select(b.id),
             },
                 el('div', {},
@@ -1105,7 +1284,8 @@
             moveHandle(block, block.powers, p, row),
             el('button', {
                 class: 'btn small icon power-remove', type: 'button', 'aria-label': 'Remove power', text: '\u2715',
-                onclick: () => {
+                onclick: async () => {
+                    if (!(await confirmRemove(p, 'power'))) return;
                     const i = block.powers.indexOf(p);
                     if (i >= 0) block.powers.splice(i, 1);
                     touch(block);
@@ -1127,12 +1307,16 @@
         if (!block) {
             editor.hidden = true;
             play.hidden = true;
-            floatBar.hidden = true;
+            // Nothing selected: the bar stays, but shows only Reference
+            // (the other buttons all act on a block).
+            floatBar.hidden = false;
+            floatBar.classList.add('ref-only');
             layout.classList.remove('editing');   // on phones this brings the list back
             return;
         }
         layout.classList.add('editing');          // on phones this hides the list
         floatBar.hidden = false;
+        floatBar.classList.remove('ref-only');
         $('#btn-play').textContent = view === 'play' ? 'Edit' : 'Play';
         if (view === 'play') {                    // the sheet instead of the form
             editor.hidden = true;
@@ -1153,6 +1337,7 @@
         form.elements.toughnessOther.value = withPlus(block.toughnessOther);
         renderDefenseSplits(block);
         renderPortrait(block);
+        renderColorButton(block);
         $('#f-minions').value = block.minions.count;
 
         // Identity and background fields (character sheets): data-text="identity.realName".
@@ -1286,10 +1471,15 @@
     };
     $('#btn-undo').addEventListener('click', () => { const action = undoAction; hideUndo(); if (action) action(); });
 
-    const deleteBlock = () => {
+    const deleteBlock = async () => {
         const b = selected();
         if (!b) return;
-        if (!confirm(`Delete "${b.name || '(unnamed)'}"?`)) return;
+        const answer = await ask({
+            title: 'Delete block',
+            text: `Delete "${b.name || '(unnamed)'}"? You can still undo it for a few seconds afterwards.`,
+            buttons: [{ label: 'Cancel', value: null, focus: true }, { label: 'Delete', value: 'delete', kind: 'danger' }],
+        });
+        if (answer !== 'delete') return;
         const at = state.blocks.indexOf(b);
         state.blocks = state.blocks.filter((x) => x !== b);   // keep every OTHER block
         scheduleSave();
@@ -1501,9 +1691,49 @@
             setStatus('That file is not an image the browser can read');
         }
     });
-    $('#btn-portrait-remove').addEventListener('click', () => {
+    /* -------------------------------------------------------------------------
+     * 6c. COLOUR — a block's colour, picked from BLOCK_COLORS in a small
+     *     dialog. It colours the name and puts a stripe on the block's card
+     *     in the list, and colours the name in the play view.
+     * ---------------------------------------------------------------------- */
+    const renderColorButton = (block) => {
+        const btn = $('#btn-color');
+        btn.classList.toggle('none', !block.color);
+        btn.style.setProperty('--block-color', colorVar(block.color));
+        btn.setAttribute('aria-label', `Colour for this block: ${BLOCK_COLORS[block.color] || 'none'}`);
+    };
+    const colorDialog = $('#color-dialog');
+    const setColor = (key) => {
         const block = selected();
         if (!block) return;
+        block.color = BLOCK_COLORS[key] ? key : '';
+        touch(block); renderColorButton(block); renderList();
+        colorDialog.close();
+    };
+    $('#btn-color').addEventListener('click', () => {
+        const block = selected();
+        if (!block) return;
+        $('#color-grid').replaceChildren(...Object.entries(BLOCK_COLORS).map(([key, label]) => el('button', {
+            type: 'button', class: 'swatch', title: label, 'aria-label': label,
+            'aria-pressed': String(block.color === key), style: `--block-color: ${colorVar(key)}`,
+            onclick: () => setColor(key),
+        })));
+        colorDialog.showModal();
+        ($('#color-grid .swatch[aria-pressed="true"]') || $('#color-grid .swatch')).focus();
+    });
+    $('#color-none').addEventListener('click', () => setColor(''));
+    $('#color-close').addEventListener('click', () => colorDialog.close());
+    colorDialog.addEventListener('click', (e) => { if (e.target === colorDialog) colorDialog.close(); });
+
+    $('#btn-portrait-remove').addEventListener('click', async () => {
+        const block = selected();
+        if (!block) return;
+        const answer = await ask({
+            title: 'Remove portrait',
+            text: 'Remove this block\u2019s portrait? This cannot be undone.',
+            buttons: [{ label: 'Cancel', value: null, focus: true }, { label: 'Remove', value: 'remove', kind: 'danger' }],
+        });
+        if (answer !== 'remove') return;
         block.portrait = '';
         touch(block); renderPortrait(block); renderList();
     });
@@ -1595,22 +1825,37 @@
      */
     const importJson = (file) => {
         const reader = new FileReader();
-        reader.onload = () => {   // runs once the file has been read
+        reader.onload = async () => {   // runs once the file has been read
             let incoming;
             try {
                 incoming = migrate(JSON.parse(reader.result));
             } catch (err) {
-                alert('That file is not valid JSON.');
+                notice('Import failed', `${file.name} is not a valid stat block file (it is not readable JSON).`);
                 return;
             }
             if (!incoming.blocks.length) {
-                alert('No stat blocks found in that file.');
+                notice('Nothing to import', `${file.name} has no stat blocks in it.`);
                 return;
             }
 
-            // Only ask when there is something to lose.
-            const replace = state.blocks.length > 0 &&
-                confirm(`Import ${incoming.blocks.length} block(s).\n\nOK = REPLACE your current ${state.blocks.length} block(s)\nCancel = MERGE (keep both, newer wins on same id)`);
+            // Only ask when there is something to lose. (The browser's confirm
+            // could only offer OK and Cancel, so Cancel had to mean merge; now
+            // Cancel really cancels.)
+            let replace = false;
+            if (state.blocks.length > 0) {
+                const n = incoming.blocks.length, m = state.blocks.length;
+                const answer = await ask({
+                    title: 'Import blocks',
+                    text: `${file.name} has ${n} block${n === 1 ? '' : 's'}.\n\nReplace: your ${m} current block${m === 1 ? '' : 's'} are removed and the file's take their place.\nMerge: both sets are kept; where a block is in both, the more recently edited one wins.`,
+                    buttons: [
+                        { label: 'Cancel', value: null },
+                        { label: 'Merge', value: 'merge', focus: true },
+                        { label: 'Replace', value: 'replace', kind: 'danger' },
+                    ],
+                });
+                if (!answer) return;
+                replace = answer === 'replace';
+            }
 
             if (replace || state.blocks.length === 0) {
                 state = incoming;
@@ -1734,9 +1979,16 @@
      * goes to a new one (on a PC the file dialog opens straight away). The
      * old blocks and file link are set aside for a few seconds behind Undo.
      */
-    const newFile = () => {
+    const newFile = async () => {
         const n = state.blocks.length;
-        if (n && !confirm(`Start a new file? The ${n} block${n === 1 ? '' : 's'} in the app will be removed. Export first if you have not saved them.`)) return;
+        if (n) {
+            const answer = await ask({
+                title: 'New file',
+                text: `Start a new file? The ${n} block${n === 1 ? '' : 's'} in the app will be removed. Export first if you have not saved them; you can still undo it for a few seconds afterwards.`,
+                buttons: [{ label: 'Cancel', value: null, focus: true }, { label: 'Start new file', value: 'new', kind: 'danger' }],
+            });
+            if (answer !== 'new') return;
+        }
         const before = { state, selectedId, fileHandle, filePermitted };
         state = { version: DATA_VERSION, file: null, blocks: [] };
         selectedId = null;
@@ -1819,7 +2071,8 @@
                     // The effect's own extras and flaws, as tables like the skill tables.
                     tables: [
                         // The variations an effect comes in (Movement's kinds, the Senses...).
-                        p.options?.length ? { title: 'Options', mods: true, head: ['Option', 'Ranks', 'What it does'], rows: p.options.map((o) => [o.name, o.rank || '\u2014', o.text]) } : null,
+                        // optionsHead: Transform and Environment price their options per rank instead of ranking them.
+                        p.options?.length ? { title: 'Options', mods: true, head: ['Option', p.optionsHead || 'Ranks', 'What it does'], rows: p.options.map((o) => [o.name, o.rank || '\u2014', o.text]) } : null,
                         p.extras?.length ? { title: 'Extras', mods: true, head: ['Extra', 'Cost', 'What it does'], rows: p.extras.map((m) => [m.name, m.cost || '\u2014', m.text]) } : null,
                         p.flaws?.length ? { title: 'Flaws', mods: true, head: ['Flaw', 'Cost', 'What it does'], rows: p.flaws.map((m) => [m.name, m.cost || '\u2014', m.text]) } : null,
                     ].filter(Boolean),
@@ -1874,7 +2127,8 @@
                         ? el('table', {}, ...e.rows.map(([a, b]) => el('tr', {}, el('td', { text: a }), el('td', { text: b }))))
                         : null;
                     // "mods" tables (name, cost, text) stack into cards on a phone (style.css).
-                    const wideTable = (t) => el('div', { class: 'table-wrap' }, el('table', { class: 'wide' + (t.mods ? ' mods' : '') },
+                    // "dcs": a skill's uses, whose second column is a DC list that can run long.
+                    const wideTable = (t) => el('div', { class: 'table-wrap' }, el('table', { class: 'wide' + (t.mods ? ' mods' : '') + (/^DC/.test(t.head[1] || '') ? ' dcs' : '') },
                         el('thead', {}, el('tr', {}, ...t.head.map((h) => el('th', { text: h })))),
                         el('tbody', {}, ...t.rows.map((r) => el('tr', {}, ...r.map((c) => el('td', { text: c }))))),
                     ));
@@ -1906,10 +2160,34 @@
                     refSection = refSection === sec.title ? null : sec.title;   // same tab again = show all
                     renderReference();
                     $('#ref-body').scrollTop = 0;
+                    setRefNavOpen(false);   // phones: the tabs slide away once a section is picked
                 },
             })
         ));
+        // The strip's arrow turns orange while one section is picked, so a
+        // filtered view never goes unnoticed with the tabs hidden.
+        $('#ref-sections').classList.toggle('active', Boolean(refSection));
     };
+
+    /**
+     * Phones show the section tabs only on demand: the Sections button in the
+     * header slides them open and shut (the class drives a CSS transition; on
+     * wider screens the class does nothing and the tabs are always there).
+     */
+    const phoneNav = window.matchMedia('(max-width: 600px)');
+    const setRefNavOpen = (open) => {
+        const nav = $('#ref-nav');
+        refDialog.classList.toggle('nav-open', open);
+        $('#ref-sections').setAttribute('aria-expanded', String(open));
+        $('#ref-sections').setAttribute('aria-label', open ? 'Hide the sections' : 'Show the sections');
+        // Slide exactly as far as the tabs need (their height plus the 16px
+        // of padding they get when open), so opening and closing both start
+        // moving at once.
+        if (phoneNav.matches) nav.style.maxHeight = open ? `${nav.scrollHeight + 16}px` : '0px';
+    };
+    // Turned to a wider screen: the tabs are always shown there.
+    phoneNav.addEventListener('change', () => { $('#ref-nav').style.maxHeight = ''; refDialog.classList.remove('nav-open'); });
+    $('#ref-sections').addEventListener('click', () => setRefNavOpen(!refDialog.classList.contains('nav-open')));
 
     /**
      * Open the popup. With no arguments it shows everything. The info cards
@@ -1921,6 +2199,14 @@
         refSection = sectionTitle;
         renderReference();
         refDialog.showModal();
+        // Phones: the popup opens with the section tabs out. (Done after
+        // showModal, since the tabs' height can only be measured once shown;
+        // the slide is skipped so they are simply there.)
+        const nav = $('#ref-nav');
+        nav.style.transition = 'none';
+        setRefNavOpen(true);
+        nav.offsetHeight;                // apply the jump before the slide comes back
+        nav.style.transition = '';
         $('#ref-body').scrollTop = 0;
         if (entryName) {
             const target = $(`#ref-entry-${slug(entryName)}`);
@@ -2371,7 +2657,18 @@
                 );
             }
             case 'complications': return playTable(['Complication', 'How it plays out'], block.complications.map((c) => [[td('name', c.name || '(unnamed)'), td('desc', c.note || '')], c.name]), 'complication');
-            case 'notes': return block.notes.trim() ? el('div', { class: 'play-text', text: block.notes }) : el('p', { class: 'play-empty', text: 'Nothing here yet. Add it in the editor.' });
+            // Notes can be written in play: the same block.notes as the editor's
+            // box, kept in step with it, growing with its text.
+            case 'notes': return el('textarea', {
+                class: 'play-notes', rows: '3', spellcheck: 'false', 'aria-label': block.type === 'minion' ? 'Traits and notes' : 'Notes',
+                placeholder: block.type === 'minion' ? 'Skills, advantages, powers and gear, in a line or two\u2026' : 'Anything else\u2026',
+                oninput: (e) => {
+                    block.notes = e.target.value;
+                    form.elements.notes.value = block.notes;   // the editor's box shows the same text
+                    fitTextarea(e.target);
+                    touch(block);
+                },
+            }, block.notes);
             case 'background': {
                 const parts = [['Appearance', block.background.appearance], ['Personality', block.background.personality], ['History', block.background.history]].filter(([, t]) => t.trim());
                 return parts.length
@@ -2386,6 +2683,10 @@
     const renderPlay = (block) => {
         // Head: name, then kind, PL and (for sheets) who they really are.
         $('#play-name').textContent = block.name || '(unnamed)';
+        $('#play-name').style.color = colorVar(block.color);   // the block's colour, if it has one
+        // ...and the same stripe down the panel's left edge as its card in the list
+        playEl.classList.toggle('has-color', Boolean(block.color));
+        playEl.style.setProperty('--block-color', colorVar(block.color));
         const sub = [TYPES[block.type], `PL ${block.pl}`];
         if (block.type === 'sheet') {
             if (block.identity.realName) sub.push(block.identity.realName + (block.identity.status ? ` (${block.identity.status.toLowerCase()} identity)` : ''));
@@ -2459,6 +2760,7 @@
             onclick: () => { playTab = key; renderPlay(block); },
         })));
         $('#play-body').replaceChildren(playTabBody(block, playTab));
+        for (const ta of $('#play-body').querySelectorAll('textarea')) fitTextarea(ta);   // the notes box: as tall as its text
         // Keep the open tab's label in view when the tab row scrolls (phones).
         $('#play-tabs .tab[aria-pressed="true"]')?.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
     };
@@ -2490,6 +2792,8 @@
         playBody.style.opacity = opacity;
     };
     playBody.addEventListener('touchstart', (e) => {
+        // A finger in the notes box is moving the cursor or selecting text, not swiping.
+        if (e.target.closest('textarea')) { swipe = null; return; }
         swipe = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, horiz: null } : null;
     }, { passive: true });
     playBody.addEventListener('touchmove', (e) => {
@@ -2675,10 +2979,26 @@
         removeButton(block, list, entry, row),
     );
 
+    /**
+     * Before a row is removed: an empty row goes without a question; one with
+     * anything typed in it asks first, since there is no undo for it.
+     */
+    const confirmRemove = async (entry, what) => {
+        const filled = Object.entries(entry).some(([k, v]) => k !== 'perRank' && (typeof v === 'string' ? v.trim() !== '' && !['Close', 'Toughness', 'damage'].includes(v) : typeof v === 'number' && v !== 0 && k !== 'rank'));
+        if (!filled) return true;
+        return (await ask({
+            title: `Remove ${what}`,
+            text: `Remove "${entry.name || `this ${what}`}"? This cannot be undone.`,
+            buttons: [{ label: 'Cancel', value: null, focus: true }, { label: 'Remove', value: 'remove', kind: 'danger' }],
+        })) === 'remove';
+    };
+    const ROW_WHAT = (list, block) => list === block.skills ? 'skill' : list === block.advantages ? 'advantage' : list === block.equipment ? 'item' : list === block.offense ? 'attack' : list === block.complications ? 'complication' : 'row';
+
     /** The remove button every row ends with: drop the entry, remove the row, refresh totals. */
     const removeButton = (block, list, entry, row) => el('button', {
         class: 'btn small icon', type: 'button', 'aria-label': 'Remove', text: '\u2715',
-        onclick: () => {
+        onclick: async () => {
+            if (!(await confirmRemove(entry, ROW_WHAT(list, block)))) return;
             const i = list.indexOf(entry);
             if (i >= 0) list.splice(i, 1);
             row.remove();

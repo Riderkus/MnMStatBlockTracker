@@ -57,6 +57,7 @@ Each block looks like this:
   "heroPoints": 1,
   "minions": { "count": 1, "down": 0 },
   "portrait": "",
+  "color": "",
   "identity": { "realName": "Nora Vale", "status": "Secret", "player": "Sam", "occupation": "Physicist", "group": "", "base": "Emerald City", "gender": "F", "age": "31", "height": "5'9\"", "weight": "140 lbs", "eyes": "Brown", "hair": "Black" },
   "background": { "appearance": "", "personality": "", "history": "" },
   "abilities": { "STR": 8, "STA": 0, "AGL": 0, "DEX": 0, "FGT": 0, "INT": 0, "AWE": 0, "PRE": 0 },
@@ -154,6 +155,11 @@ in this folder tells Live Server to ignore `.json` files for that reason.
   Edit goes back to the form. The view mode is remembered under
   `statblocks.view` in localStorage. On a touch screen a sideways swipe over
   a tab's contents moves to the next or previous tab.
+- **Colour:** the round button next to the kind dropdown gives a block one
+  of eight colours (`color`: red, amber, green, teal, blue, violet, pink,
+  slate, or empty). It colours the name and puts a stripe down the block's
+  card in the list, and colours the name in the play view. The shades are
+  `--c-<name>` in `style.css`, one set per theme.
 - **Undo:** deleting a block (after its confirm box) or clearing its
   conditions shows an Undo bar for eight seconds (`offerUndo` in `app.js`).
 - **Portrait:** the small dashed square left of the name picks an image.
@@ -174,8 +180,8 @@ in this folder tells Live Server to ignore `.json` files for that reason.
   failed write), the Save button shows an orange dot.
 - **Kind filter:** the dropdown after the sort order shows only sheets,
   blocks or minions; the choice is kept under `statblocks.kind`.
-- **Sort orders:** the dropdown beside the search box offers the entries of
-  `SORTS` in `app.js` (name, kind, power level, last edited, "in trouble" =
+- **Sort orders:** the dropdown under the search box offers the entries of
+  `SORTS` in `app.js` (name, kind, colour in palette order with uncoloured last, power level, last edited, "in trouble" =
   most bruises and conditions first). Add one there and as an `<option>` with
   the same value in `index.html`. The choice is kept under `statblocks.sort`
   in localStorage, separate from the blocks.
